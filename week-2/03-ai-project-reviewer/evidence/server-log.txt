@@ -1,0 +1,23 @@
+# Server log (npm start, GEMINI_MODEL=gemini-3-flash-preview). One [llm] line pair per real Gemini call.
+# Requests rejected by validation (400/404/409) produce no [llm] line: no model call was made.
+
+MongoDB connected: week2_project_review
+Project review API listening on http://localhost:8023
+[llm] invoking gemini-3-flash-preview (prompt 2614 chars)
+[llm] ok in 9704 ms (2471 chars, 2986 tokens)
+[llm] invoking gemini-3-flash-preview (prompt 1414 chars)
+[llm] ok in 7692 ms (2133 chars, 2229 tokens)
+[llm] invoking gemini-3-flash-preview (prompt 1655 chars)
+[llm] ok in 7406 ms (2765 chars, 2114 tokens)
+[llm] invoking gemini-3-flash-preview (prompt 2614 chars)
+[llm] ok in 8677 ms (2573 chars, 2752 tokens)
+[llm] invoking gemini-3-flash-preview (prompt 1958 chars)
+[llm] ok in 11086 ms (2627 chars, 2872 tokens)
+
+# Second instance started with GEMINI_MODEL=gemini-model-that-does-not-exist (provider failure -> HTTP 502)
+MongoDB connected: week2_project_review
+Project review API listening on http://localhost:8033
+[llm] invoking gemini-model-that-does-not-exist (prompt 1414 chars)
+[llm] failed after 235 ms: Error
+[llm] invoking gemini-model-that-does-not-exist (prompt 1414 chars)
+[llm] failed after 333 ms: Error

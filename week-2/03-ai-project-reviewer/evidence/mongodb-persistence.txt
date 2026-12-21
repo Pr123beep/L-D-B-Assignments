@@ -1,0 +1,186 @@
+$ docker exec course-mongo mongosh week2_project_review --quiet --eval "db.reviews.countDocuments()"   # before a failing provider call
+5
+
+$ curl -s -X POST localhost:8033/api/submissions/6b28c73980b0bd769f31a4f6/reviews   # server started with an invalid GEMINI_MODEL
+{"error":"The AI provider request failed. Please try again."}  -> HTTP 502
+
+$ docker exec course-mongo mongosh week2_project_review --quiet --eval "db.reviews.countDocuments()"   # after: unchanged
+5
+
+$ docker exec course-mongo mongosh week2_project_review --quiet --eval "<rubrics, submissions, reviews, indexes>"
+== rubrics
+{
+  _id: ObjectId('6b28c73980b0bd769f31a4f2'),
+  title: 'Week 2 Mini-Project: Task Tracker API',
+  criteria: [
+    {
+      name: 'Functionality'
+    },
+    {
+      name: 'Validation'
+    },
+    {
+      name: 'Error handling'
+    },
+    {
+      name: 'Code organization'
+    }
+  ]
+}
+{
+  _id: ObjectId('6b28c7669549aa1598531542'),
+  title: 'Portfolio Website Review',
+  criteria: [
+    {
+      name: 'Functionality'
+    },
+    {
+      name: 'Validation'
+    }
+  ]
+}
+== submissions
+{
+  _id: ObjectId('6b28c73980b0bd769f31a4f4'),
+  projectName: 'TaskTrack API',
+  rubricId: ObjectId('6b28c73980b0bd769f31a4f2'),
+  status: 'reviewed',
+  rubric: 'Week 2 Mini-Project: Task Tracker API',
+  hasCode: true
+}
+{
+  _id: ObjectId('6b28c73980b0bd769f31a4f6'),
+  projectName: 'NoteNest Tasks',
+  rubricId: ObjectId('6b28c73980b0bd769f31a4f2'),
+  status: 'pending',
+  rubric: 'Week 2 Mini-Project: Task Tracker API',
+  hasCode: false
+}
+{
+  _id: ObjectId('6b28c73980b0bd769f31a4f8'),
+  projectName: 'QuizMaster Tasks',
+  rubricId: ObjectId('6b28c73980b0bd769f31a4f2'),
+  status: 'pending',
+  rubric: 'Week 2 Mini-Project: Task Tracker API',
+  hasCode: true
+}
+{
+  _id: ObjectId('6b28c7669549aa1598531543'),
+  rubricId: ObjectId('6b28c7669549aa1598531542'),
+  projectName: 'Folio One',
+  status: 'pending',
+  rubric: 'Portfolio Website Review',
+  hasCode: false
+}
+{
+  _id: ObjectId('6b28c7b29549aa1598531548'),
+  rubricId: ObjectId('6b28c73980b0bd769f31a4f2'),
+  projectName: 'Recipe Box API',
+  status: 'reviewed',
+  rubric: 'Week 2 Mini-Project: Task Tracker API',
+  hasCode: true
+}
+== reviews (5)
+{
+  _id: ObjectId('6b28c7709549aa1598531544'),
+  submissionId: ObjectId('6b28c73980b0bd769f31a4f4'),
+  warnings: [],
+  status: 'approved',
+  approvedAt: ISODate('2026-12-21T06:30:33.383Z'),
+  createdAt: ISODate('2026-12-21T06:30:08.228Z'),
+  submission: 'TaskTrack API',
+  draftStart: 'Criterion: Functionality\n' +
+    'Evidence observed: The submission summary states that POST, GET, ',
+  draftLength: 2471,
+  finalFeedbackStart: 'Instructor-approved feedback for TaskTrack API.\n' +
+    '\n' +
+    'Criterion: Functionality\n' +
+    'Evidence observe',
+  finalDiffersFromDraft: true
+}
+{
+  _id: ObjectId('6b28c77c9549aa1598531545'),
+  submissionId: ObjectId('6b28c73980b0bd769f31a4f6'),
+  warnings: [],
+  status: 'draft',
+  approvedAt: null,
+  createdAt: ISODate('2026-12-21T06:30:20.938Z'),
+  submission: 'NoteNest Tasks',
+  draftStart: 'Criterion: Functionality\n' +
+    'Evidence observed: The student summary states the API supports "a',
+  draftLength: 2133,
+  finalFeedbackStart: null,
+  finalDiffersFromDraft: false
+}
+{
+  _id: ObjectId('6b28c7899549aa1598531546'),
+  submissionId: ObjectId('6b28c73980b0bd769f31a4f8'),
+  warnings: [],
+  status: 'draft',
+  approvedAt: null,
+  createdAt: ISODate('2026-12-21T06:30:33.358Z'),
+  submission: 'QuizMaster Tasks',
+  draftStart: 'Criterion: Functionality\n' +
+    'Evidence observed: The code excerpt shows a POST endpoint for cre',
+  draftLength: 2765,
+  finalFeedbackStart: null,
+  finalDiffersFromDraft: false
+}
+{
+  _id: ObjectId('6b28c7979549aa1598531547'),
+  submissionId: ObjectId('6b28c73980b0bd769f31a4f4'),
+  warnings: [],
+  status: 'draft',
+  approvedAt: null,
+  createdAt: ISODate('2026-12-21T06:30:47.099Z'),
+  submission: 'TaskTrack API',
+  draftStart: 'Criterion: Functionality\n' +
+    'Evidence observed: The submission summary states that POST, GET, ',
+  draftLength: 2573,
+  finalFeedbackStart: null,
+  finalDiffersFromDraft: false
+}
+{
+  _id: ObjectId('6b28c7be9549aa1598531549'),
+  submissionId: ObjectId('6b28c7b29549aa1598531548'),
+  warnings: [],
+  status: 'approved',
+  approvedAt: ISODate('2026-12-21T06:31:26.503Z'),
+  createdAt: ISODate('2026-12-21T06:31:26.028Z'),
+  submission: 'Recipe Box API',
+  draftStart: 'Criterion: Functionality\n' +
+    'Evidence observed: The summary mentions "GET/POST /recipes and DE',
+  draftLength: 2627,
+  finalFeedbackStart: 'Criterion: Functionality\n' +
+    'Evidence observed: The summary mentions "GET/POST /recipes and DE',
+  finalDiffersFromDraft: true
+}
+== reviews indexes
+[
+  {
+    name: '_id_',
+    key: {
+      _id: 1
+    },
+    unique: false,
+    partialFilterExpression: undefined
+  },
+  {
+    name: 'submissionId_1',
+    key: {
+      submissionId: 1
+    },
+    unique: false,
+    partialFilterExpression: undefined
+  },
+  {
+    name: 'one_approved_review_per_submission',
+    key: {
+      submissionId: 1
+    },
+    unique: true,
+    partialFilterExpression: {
+      status: 'approved'
+    }
+  }
+]

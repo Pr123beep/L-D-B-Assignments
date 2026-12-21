@@ -1,0 +1,28 @@
+
+> week2-project-review-server@1.0.0 test
+> node --test --test-concurrency=1 tests/*.test.js
+
+✔ checkDraft flags missing criteria and claims of running code (2.203208ms)
+✔ asData strips the prompt's own delimiter tags from student text (0.382458ms)
+✔ prompt keeps rubric and submission in separate sections and states when code is missing (1.91425ms)
+✔ POST /rubrics validates title, instructions and criteria (186.769584ms)
+✔ POST /submissions validates ids, text and the rubric reference (74.562208ms)
+✔ generate: draft is saved, never auto-approved; prompt separates rubric from submission (30.010875ms)
+✔ generate: summary-only submission tells the model there is no code (21.648584ms)
+✔ generate: injected text stays inside the code block (24.386ms)
+✔ generate: invalid id 400, missing submission or rubric 404, no model call (24.701666ms)
+✔ generate: provider error or empty draft -> 502 and no review (25.646083ms)
+✔ approve: edited text saved as finalFeedback, draft kept, submission marked reviewed (43.912833ms)
+✔ approve twice -> 409 (44.504667ms)
+✔ bonus: a second draft can be generated for comparison but not approved over the first (60.606417ms)
+✔ approve: validation and missing review (33.248709ms)
+✔ GET reviews: 404 for unknown submission (9.8775ms)
+✔ database error while saving a draft -> 500 (15.737875ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1770.182291
