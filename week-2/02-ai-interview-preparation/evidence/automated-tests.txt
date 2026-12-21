@@ -1,0 +1,27 @@
+
+> week2-interview-prep-server@1.0.0 test
+> node --test --test-concurrency=1 tests/*.test.js
+
+✔ POST /profiles creates a valid profile and rejects invalid ones (201.964458ms)
+✔ generate: 5 questions for a saved profile are persisted (38.545125ms)
+✔ generate: Beginner and Advanced profiles get different difficulty instructions (42.976959ms)
+✔ generate: invalid count, invalid id or missing profile -> 400/404 with no model call (39.19475ms)
+✔ generate: extra questions are trimmed, too few -> 502 and nothing saved (29.697042ms)
+✔ provider error or empty output -> 502, no practice set or review created (37.7385ms)
+✔ review: saved with parsed verdict, evaluator prompt is separate and wraps the answer as data (20.962333ms)
+✔ review: adversarial answer is flagged and cannot close its data block (14.770833ms)
+✔ review: validation errors -> 400 / 404 with no model call (34.832291ms)
+✔ GET /profiles/:id/reviews lists saved reviews (refresh-safe), 400/404 on bad ids (54.680375ms)
+✔ database error while saving -> 500 (16.275584ms)
+✔ parseQuestions reads numbered lines and joins wrapped lines (2.124208ms)
+✔ parseVerdict finds the verdict line (0.579ms)
+✔ looksLikeInstructions flags evaluator-directed text only (0.695875ms)
+✔ asData removes prompt delimiter tags from untrusted text (0.225292ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2220.816167

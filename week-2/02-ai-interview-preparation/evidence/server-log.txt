@@ -1,0 +1,39 @@
+# Server log (npm start, GEMINI_MODEL=gemini-3.5-flash-lite). One [llm] line pair per real Gemini call.
+# Requests rejected by validation (400/404) produce no [llm] line: no model call was made.
+
+MongoDB connected: week2_interview_prep
+Interview prep API listening on http://localhost:8022
+[llm] invoking gemini-3.5-flash-lite (prompt 371 chars)
+[llm] ok in 1521 ms (907 chars, 384 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 336 chars)
+[llm] ok in 975 ms (217 chars, 259 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 341 chars)
+[llm] ok in 1452 ms (753 chars, 349 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 1421 chars)
+[llm] ok in 1361 ms (703 chars, 655 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 945 chars)
+[llm] ok in 1587 ms (1088 chars, 614 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 794 chars)
+[llm] ok in 1304 ms (808 chars, 539 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 1024 chars)
+[llm] ok in 1636 ms (898 chars, 604 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 1020 chars)
+[llm] ok in 1294 ms (530 chars, 555 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 371 chars)
+[llm] ok in 1513 ms (801 chars, 367 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 1064 chars)
+[llm] ok in 1488 ms (842 chars, 601 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 1064 chars)
+[llm] ok in 1391 ms (816 chars, 594 tokens)
+
+# Second instance started with GEMINI_MODEL=gemini-model-that-does-not-exist (provider failure -> HTTP 502)
+MongoDB connected: week2_interview_prep
+Interview prep API listening on http://localhost:8032
+[llm] invoking gemini-model-that-does-not-exist (prompt 371 chars)
+[llm] failed after 239 ms: Error
+[llm] invoking gemini-model-that-does-not-exist (prompt 1421 chars)
+[llm] failed after 149 ms: Error
+[llm] invoking gemini-model-that-does-not-exist (prompt 371 chars)
+[llm] failed after 247 ms: Error
+[llm] invoking gemini-model-that-does-not-exist (prompt 715 chars)
+[llm] failed after 93 ms: Error
