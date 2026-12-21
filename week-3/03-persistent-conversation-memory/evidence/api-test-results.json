@@ -1,0 +1,990 @@
+{
+  "title": "Assignment 03: Persistent AI Conversation History (live API tests)",
+  "finishedAt": "2026-12-21T06:22:08.385Z",
+  "model": "gemini-3.1-flash-lite",
+  "database": "week3_conversations_evidence",
+  "passed": 18,
+  "total": 18,
+  "results": [
+    {
+      "id": "P1",
+      "group": "Persistence and isolation",
+      "title": "Fresh ID, successful first turn",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 23458,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 0 previous messages",
+          "ok": true
+        },
+        {
+          "label": "1 conversation document(s) in total",
+          "ok": true
+        },
+        {
+          "label": "2 message documents for chat-js",
+          "ok": true
+        },
+        {
+          "label": "title = first prompt (max 100 chars)",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=mongodb conversationId=chat-js history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"   <- current prompt",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:32.574Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-js": 2
+        }
+      },
+      "requestBody": {
+        "conversationId": "chat-js",
+        "prompt": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny example."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-js",
+        "response": "A closure happens when a function \"remembers\" the variables from the place where it was created, even after that outer place has finished running.\n\nThink of it like a backpack: the inner function carries a backpack containing the variables from its parent function, so it can use them later!\n\nHere is a tiny example:\n\n```javascript\nfunction createGreeting(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst greetJohn = createGreeting(\"John\");\ngreetJohn(); // Output: Hello, John\n```\n\nEven though `createGreeting` finished running, `greetJohn` still remembers that `name` was \"John\" because of the closure! Does that make sense?"
+      }
+    },
+    {
+      "id": "P2",
+      "group": "Persistence and isolation",
+      "title": "Second turn, same ID: same metadata, four messages",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 705,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 2 previous messages",
+          "ok": true
+        },
+        {
+          "label": "reply mentions \"JavaScript\"",
+          "ok": true
+        },
+        {
+          "label": "1 conversation document(s) in total",
+          "ok": true
+        },
+        {
+          "label": "4 message documents for chat-js",
+          "ok": true
+        },
+        {
+          "label": "title and createdAt unchanged, updatedAt newer",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=mongodb conversationId=chat-js history=2\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure happens when a function \"remembers\" the variables from the place where it was cr...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:37.982Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-js": 4
+        }
+      },
+      "requestBody": {
+        "conversationId": "chat-js",
+        "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-js",
+        "response": "You said your preferred language is JavaScript."
+      }
+    },
+    {
+      "id": "P3",
+      "group": "Persistence and isolation",
+      "title": "Different ID: no messages from the first conversation",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 847,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 0 previous messages",
+          "ok": true
+        },
+        {
+          "label": "chat-js text is not in the model input",
+          "ok": true
+        },
+        {
+          "label": "2 conversation document(s) in total",
+          "ok": true
+        },
+        {
+          "label": "2 message documents for chat-py",
+          "ok": true
+        },
+        {
+          "label": "4 message documents for chat-js",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=mongodb conversationId=chat-py history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is Python. In one sentence: what did we talk about before this messa...\"   <- current prompt",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:37.982Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-py": 2,
+          "chat-js": 4
+        }
+      },
+      "requestBody": {
+        "conversationId": "chat-py",
+        "prompt": "My preferred language is Python. In one sentence: what did we talk about before this message?"
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-py",
+        "response": "We haven't discussed anything yet, as this is our first interaction!"
+      }
+    },
+    {
+      "id": "P4",
+      "group": "History API",
+      "title": "List conversations, latest activity first",
+      "method": "GET",
+      "path": "/api/conversations",
+      "headers": {},
+      "ms": 10,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        },
+        {
+          "label": "order is chat-py, chat-js",
+          "ok": true
+        },
+        {
+          "label": "each item has only id, title, updatedAt",
+          "ok": true
+        },
+        {
+          "label": "titles are the first prompts",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:37.982Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-py": 2,
+          "chat-js": 4
+        }
+      },
+      "requestBody": null,
+      "status": 200,
+      "responseBody": [
+        {
+          "id": "chat-py",
+          "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+          "updatedAt": "2026-12-21T06:21:43.493Z"
+        },
+        {
+          "id": "chat-js",
+          "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+          "updatedAt": "2026-12-21T06:21:37.982Z"
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "group": "History API",
+      "title": "Read an existing conversation in chronological order",
+      "method": "GET",
+      "path": "/api/conversations/chat-js/messages",
+      "headers": {},
+      "ms": 17,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        },
+        {
+          "label": "4 messages: user, assistant, user, assistant",
+          "ok": true
+        },
+        {
+          "label": "first message is the first prompt",
+          "ok": true
+        },
+        {
+          "label": "messages contain only role and content",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:37.982Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-py": 2,
+          "chat-js": 4
+        }
+      },
+      "requestBody": null,
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-js",
+        "messages": [
+          {
+            "role": "user",
+            "content": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny example."
+          },
+          {
+            "role": "assistant",
+            "content": "A closure happens when a function \"remembers\" the variables from the place where it was created, even after that outer place has finished running.\n\nThink of it like a backpack: the inner function carries a backpack containing the variables from its parent function, so it can use them later!\n\nHere is a tiny example:\n\n```javascript\nfunction createGreeting(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst greetJohn = createGreeting(\"John\");\ngreetJohn(); // Output: Hello, John\n```\n\nEven though `createGreeting` finished running, `greetJohn` still remembers that `name` was \"John\" because of the closure! Does that make sense?"
+          },
+          {
+            "role": "user",
+            "content": "Which programming language did I say I prefer? Answer in one sentence."
+          },
+          {
+            "role": "assistant",
+            "content": "You said your preferred language is JavaScript."
+          }
+        ]
+      }
+    },
+    {
+      "id": "P6",
+      "group": "History API",
+      "title": "Read an unknown conversation",
+      "method": "GET",
+      "path": "/api/conversations/unknown-conversation/messages",
+      "headers": {},
+      "ms": 8,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 404",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:37.982Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-js": 4,
+          "chat-py": 2
+        }
+      },
+      "requestBody": null,
+      "status": 404,
+      "responseBody": {
+        "error": "Conversation not found."
+      }
+    },
+    {
+      "id": "P7",
+      "group": "History API",
+      "title": "Read with an invalid ID",
+      "method": "GET",
+      "path": "/api/conversations/bad%20id!/messages",
+      "headers": {},
+      "ms": 3,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 400",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:37.982Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-js": 4,
+          "chat-py": 2
+        }
+      },
+      "requestBody": null,
+      "status": 400,
+      "responseBody": {
+        "error": "conversationId must be 1-100 letters, digits, hyphens or underscores."
+      }
+    },
+    {
+      "id": "F1",
+      "group": "Failures and validation",
+      "title": "Provider failure: no new successful turn written",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {
+        "X-Simulate-Provider-Failure": "true"
+      },
+      "ms": 218,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 502",
+          "ok": true
+        },
+        {
+          "label": "model received 4 previous messages",
+          "ok": true
+        },
+        {
+          "label": "4 message documents for chat-js",
+          "ok": true
+        },
+        {
+          "label": "chat-js updatedAt unchanged",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=mongodb conversationId=chat-js history=4\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure happens when a function \"remembers\" the variables from the place where it was cr...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"\n  5. assistant \"You said your preferred language is JavaScript.\"\n  6. user      \"Give me one short practice exercise about closures.\"   <- current prompt\n[provider error] conversationId=chat-js: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/model-that-does-not-exist:generateContent: [404 Not Foun",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:37.982Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-py": 2,
+          "chat-js": 4
+        }
+      },
+      "requestBody": {
+        "conversationId": "chat-js",
+        "prompt": "Give me one short practice exercise about closures."
+      },
+      "status": 502,
+      "responseBody": {
+        "error": "The AI tutor could not generate a response. Please try again."
+      }
+    },
+    {
+      "id": "F2",
+      "group": "Failures and validation",
+      "title": "Missing conversationId",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 6,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 400",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        },
+        {
+          "label": "2 conversation document(s) in total",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:37.982Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-py": 2,
+          "chat-js": 4
+        }
+      },
+      "requestBody": {
+        "prompt": "Explain closures."
+      },
+      "status": 400,
+      "responseBody": {
+        "error": "conversationId is required."
+      }
+    },
+    {
+      "id": "F3",
+      "group": "Failures and validation",
+      "title": "Empty prompt",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 3,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 400",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        },
+        {
+          "label": "2 conversation document(s) in total",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:37.982Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-js": 4,
+          "chat-py": 2
+        }
+      },
+      "requestBody": {
+        "conversationId": "chat-new",
+        "prompt": "  "
+      },
+      "status": 400,
+      "responseBody": {
+        "error": "prompt must be a non-empty string."
+      }
+    },
+    {
+      "id": "F4",
+      "group": "Failures and validation",
+      "title": "Invalid conversationId characters",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 4,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 400",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        },
+        {
+          "label": "2 conversation document(s) in total",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:37.982Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-py": 2,
+          "chat-js": 4
+        }
+      },
+      "requestBody": {
+        "conversationId": "chat/../x",
+        "prompt": "Hello"
+      },
+      "status": 400,
+      "responseBody": {
+        "error": "conversationId must be 1-100 letters, digits, hyphens or underscores."
+      }
+    },
+    {
+      "id": "F5",
+      "group": "Failures and validation",
+      "title": "Malformed JSON",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 5,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 400",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:37.982Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-js": 4,
+          "chat-py": 2
+        }
+      },
+      "requestBody": "{\"conversationId\": \"chat-js\", ",
+      "status": 400,
+      "responseBody": {
+        "error": "Request body must be valid JSON."
+      }
+    },
+    {
+      "id": "R1",
+      "group": "Restart persistence",
+      "title": "After restart, stored history informs the reply",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 952,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 4 previous messages",
+          "ok": true
+        },
+        {
+          "label": "reply mentions \"JavaScript\"",
+          "ok": true
+        },
+        {
+          "label": "reply mentions \"closure\"",
+          "ok": true
+        },
+        {
+          "label": "6 message documents for chat-js",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=mongodb conversationId=chat-js history=4\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure happens when a function \"remembers\" the variables from the place where it was cr...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"\n  5. assistant \"You said your preferred language is JavaScript.\"\n  6. user      \"Which language do I prefer and which topic am I learning? Answer in one sentence.\"   <- current prompt",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:57.157Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-py": 2,
+          "chat-js": 6
+        }
+      },
+      "requestBody": {
+        "conversationId": "chat-js",
+        "prompt": "Which language do I prefer and which topic am I learning? Answer in one sentence."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-js",
+        "response": "You prefer JavaScript and you are learning about closures."
+      }
+    },
+    {
+      "id": "R2",
+      "group": "Restart persistence",
+      "title": "List after restart: chat-js is now the latest",
+      "method": "GET",
+      "path": "/api/conversations",
+      "headers": {},
+      "ms": 13,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "order is chat-js, chat-py",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:57.157Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-py": 2,
+          "chat-js": 6
+        }
+      },
+      "requestBody": null,
+      "status": 200,
+      "responseBody": [
+        {
+          "id": "chat-js",
+          "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+          "updatedAt": "2026-12-21T06:21:57.157Z"
+        },
+        {
+          "id": "chat-py",
+          "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+          "updatedAt": "2026-12-21T06:21:43.493Z"
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "group": "Database unavailable",
+      "title": "Health shows the database is disconnected",
+      "method": "GET",
+      "path": "/api/health",
+      "headers": {},
+      "ms": 3,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "database: disconnected",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:57.157Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-py": 2,
+          "chat-js": 6
+        }
+      },
+      "requestBody": null,
+      "status": 200,
+      "responseBody": {
+        "status": "ok",
+        "database": "disconnected"
+      }
+    },
+    {
+      "id": "D2",
+      "group": "Database unavailable",
+      "title": "Chat request: controlled 500, model not called",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 16,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 500",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        },
+        {
+          "label": "error message, no response field",
+          "ok": true
+        },
+        {
+          "label": "6 message documents for chat-js",
+          "ok": true
+        }
+      ],
+      "trace": "[database error] read history: Cannot call `messages.find()` before initial connection is complete if `bufferCommands = false`. Make sure you `await mongoose.connect()` if you have `bufferCom",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:57.157Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-py": 2,
+          "chat-js": 6
+        }
+      },
+      "requestBody": {
+        "conversationId": "chat-js",
+        "prompt": "Are you there?"
+      },
+      "status": 500,
+      "responseBody": {
+        "error": "Database error. Nothing was saved; please try again."
+      }
+    },
+    {
+      "id": "D3",
+      "group": "Database unavailable",
+      "title": "List conversations: controlled 500",
+      "method": "GET",
+      "path": "/api/conversations",
+      "headers": {},
+      "ms": 3,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 500",
+          "ok": true
+        }
+      ],
+      "trace": "[database error] list conversations: Cannot call `conversations.find()` before initial connection is complete if `bufferCommands = false`. Make sure you `await mongoose.connect()` if you have `buff",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:57.157Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-py": 2,
+          "chat-js": 6
+        }
+      },
+      "requestBody": null,
+      "status": 500,
+      "responseBody": {
+        "error": "Database error. Nothing was saved; please try again."
+      }
+    },
+    {
+      "id": "D4",
+      "group": "Database unavailable",
+      "title": "Read messages: controlled 500",
+      "method": "GET",
+      "path": "/api/conversations/chat-js/messages",
+      "headers": {},
+      "ms": 6,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 500",
+          "ok": true
+        }
+      ],
+      "trace": "[database error] read messages: Cannot call `conversations.findOne()` before initial connection is complete if `bufferCommands = false`. Make sure you `await mongoose.connect()` if you have `b",
+      "db": {
+        "conversations": [
+          {
+            "_id": "chat-js",
+            "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+            "createdAt": "2026-12-21T06:21:32.574Z",
+            "updatedAt": "2026-12-21T06:21:57.157Z"
+          },
+          {
+            "_id": "chat-py",
+            "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+            "createdAt": "2026-12-21T06:21:43.493Z",
+            "updatedAt": "2026-12-21T06:21:43.493Z"
+          }
+        ],
+        "messageCounts": {
+          "chat-js": 6,
+          "chat-py": 2
+        }
+      },
+      "requestBody": null,
+      "status": 500,
+      "responseBody": {
+        "error": "Database error. Nothing was saved; please try again."
+      }
+    }
+  ],
+  "serverLog": "\n========== server started (first run) ==========\nMongoDB connected (database: week3_conversations_evidence)\nTutor API listening on http://localhost:4313\n[model input] stage=mongodb conversationId=chat-js history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"   <- current prompt\n[model input] stage=mongodb conversationId=chat-js history=2\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure happens when a function \"remembers\" the variables from the place where it was cr...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt\n[model input] stage=mongodb conversationId=chat-py history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is Python. In one sentence: what did we talk about before this messa...\"   <- current prompt\n[model input] stage=mongodb conversationId=chat-js history=4\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure happens when a function \"remembers\" the variables from the place where it was cr...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"\n  5. assistant \"You said your preferred language is JavaScript.\"\n  6. user      \"Give me one short practice exercise about closures.\"   <- current prompt\n[provider error] conversationId=chat-js: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/model-that-does-not-exist:generateContent: [404 Not Foun\n========== server process stopped ==========\n\n========== server restarted (same database) ==========\nMongoDB connected (database: week3_conversations_evidence)\nTutor API listening on http://localhost:4313\n[model input] stage=mongodb conversationId=chat-js history=4\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure happens when a function \"remembers\" the variables from the place where it was cr...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"\n  5. assistant \"You said your preferred language is JavaScript.\"\n  6. user      \"Which language do I prefer and which topic am I learning? Answer in one sentence.\"   <- current prompt\n========== server process stopped ==========\n\n========== server started with an unreachable database (mongodb://127.0.0.1:27099) ==========\nMongoDB connection failed: connect ECONNREFUSED 127.0.0.1:27099. Retrying in 5 s.\nTutor API listening on http://localhost:4313\n[database error] read history: Cannot call `messages.find()` before initial connection is complete if `bufferCommands = false`. Make sure you `await mongoose.connect()` if you have `bufferCom\n[database error] list conversations: Cannot call `conversations.find()` before initial connection is complete if `bufferCommands = false`. Make sure you `await mongoose.connect()` if you have `buff\n[database error] read messages: Cannot call `conversations.findOne()` before initial connection is complete if `bufferCommands = false`. Make sure you `await mongoose.connect()` if you have `b\n========== server process stopped ==========\n"
+}

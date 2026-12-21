@@ -1,0 +1,144 @@
+$ docker exec course-mongo mongosh --quiet week3_conversations_evidence --eval '<queries below>'
+# Synthetic test data written by npm run evidence (2026-12-21T06:22:08.377Z)
+
+> db.conversations.find().sort({ updatedAt: -1 })
+[
+  {
+    _id: 'chat-js',
+    createdAt: ISODate('2026-12-21T06:21:32.574Z'),
+    title: 'My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny',
+    updatedAt: ISODate('2026-12-21T06:21:57.157Z')
+  },
+  {
+    _id: 'chat-py',
+    createdAt: ISODate('2026-12-21T06:21:43.493Z'),
+    title: 'My preferred language is Python. In one sentence: what did we talk about before this message?',
+    updatedAt: ISODate('2026-12-21T06:21:43.493Z')
+  }
+]
+
+> db.messages.find().sort({ conversationId: 1, createdAt: 1, _id: 1 })
+[
+  {
+    _id: ObjectId('6b28c56cae77ddf9a0fb45c9'),
+    conversationId: 'chat-js',
+    role: 'user',
+    content: 'My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny example.',
+    createdAt: ISODate('2026-12-21T06:21:32.603Z'),
+    updatedAt: ISODate('2026-12-21T06:21:32.603Z')
+  },
+  {
+    _id: ObjectId('6b28c56cae77ddf9a0fb45ca'),
+    conversationId: 'chat-js',
+    role: 'assistant',
+    content: 'A closure happens when a function "remembers" the variables from the place where it was created, even after that outer place has finished running.\n' +
+      '\n' +
+      'Think of it like a backpack: the inner function carries a backpack containing the variables from its parent function, so it can use them later!\n' +
+      '\n' +
+      'Here is a tiny example:\n' +
+      '\n' +
+      '```javascript\n' +
+      'function createGreeting(name) {\n' +
+      '  return function() {\n' +
+      '    console.log("Hello, " + name);\n' +
+      '  };\n' +
+      '}\n' +
+      '\n' +
+      'const greetJohn = createGreeting("John");\n' +
+      'greetJohn(); // Output: Hello, John\n' +
+      '```\n' +
+      '\n' +
+      'Even though `createGreeting` finished running, `greetJohn` still remembers that `name` was "John" because of the closure! Does that make sense?',
+    createdAt: ISODate('2026-12-21T06:21:32.604Z'),
+    updatedAt: ISODate('2026-12-21T06:21:32.604Z')
+  },
+  {
+    _id: ObjectId('6b28c571ae77ddf9a0fb45cb'),
+    conversationId: 'chat-js',
+    role: 'user',
+    content: 'Which programming language did I say I prefer? Answer in one sentence.',
+    createdAt: ISODate('2026-12-21T06:21:37.990Z'),
+    updatedAt: ISODate('2026-12-21T06:21:37.990Z')
+  },
+  {
+    _id: ObjectId('6b28c571ae77ddf9a0fb45cc'),
+    conversationId: 'chat-js',
+    role: 'assistant',
+    content: 'You said your preferred language is JavaScript.',
+    createdAt: ISODate('2026-12-21T06:21:37.990Z'),
+    updatedAt: ISODate('2026-12-21T06:21:37.990Z')
+  },
+  {
+    _id: ObjectId('6b28c58562fc612521a1c978'),
+    conversationId: 'chat-js',
+    role: 'user',
+    content: 'Which language do I prefer and which topic am I learning? Answer in one sentence.',
+    createdAt: ISODate('2026-12-21T06:21:57.170Z'),
+    updatedAt: ISODate('2026-12-21T06:21:57.170Z')
+  },
+  {
+    _id: ObjectId('6b28c58562fc612521a1c979'),
+    conversationId: 'chat-js',
+    role: 'assistant',
+    content: 'You prefer JavaScript and you are learning about closures.',
+    createdAt: ISODate('2026-12-21T06:21:57.171Z'),
+    updatedAt: ISODate('2026-12-21T06:21:57.171Z')
+  },
+  {
+    _id: ObjectId('6b28c577ae77ddf9a0fb45cd'),
+    conversationId: 'chat-py',
+    role: 'user',
+    content: 'My preferred language is Python. In one sentence: what did we talk about before this message?',
+    createdAt: ISODate('2026-12-21T06:21:43.498Z'),
+    updatedAt: ISODate('2026-12-21T06:21:43.498Z')
+  },
+  {
+    _id: ObjectId('6b28c577ae77ddf9a0fb45ce'),
+    conversationId: 'chat-py',
+    role: 'assistant',
+    content: "We haven't discussed anything yet, as this is our first interaction!",
+    createdAt: ISODate('2026-12-21T06:21:43.498Z'),
+    updatedAt: ISODate('2026-12-21T06:21:43.498Z')
+  }
+]
+
+> message count per conversation
+[
+  {
+    _id: 'chat-js',
+    messages: 6
+  },
+  {
+    _id: 'chat-py',
+    messages: 2
+  }
+]
+
+> db.messages.getIndexes()
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      conversationId: 1,
+      createdAt: 1,
+      _id: 1
+    },
+    name: 'conversationId_1_createdAt_1__id_1'
+  }
+]
+
+> query plan of the history read: find({ conversationId: 'chat-js' }).sort({ createdAt: 1, _id: 1 })
+{
+  stage: 'FETCH',
+  inputStage: {
+    stage: 'IXSCAN',
+    indexName: 'conversationId_1_createdAt_1__id_1'
+  }
+}

@@ -1,0 +1,44 @@
+
+========== server started (first run) ==========
+MongoDB connected (database: week3_conversations_evidence)
+Tutor API listening on http://localhost:4313
+[model input] stage=mongodb conversationId=chat-js history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."   <- current prompt
+[model input] stage=mongodb conversationId=chat-js history=2
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure happens when a function "remembers" the variables from the place where it was cr..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."   <- current prompt
+[model input] stage=mongodb conversationId=chat-py history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is Python. In one sentence: what did we talk about before this messa..."   <- current prompt
+[model input] stage=mongodb conversationId=chat-js history=4
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure happens when a function "remembers" the variables from the place where it was cr..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."
+  5. assistant "You said your preferred language is JavaScript."
+  6. user      "Give me one short practice exercise about closures."   <- current prompt
+[provider error] conversationId=chat-js: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/model-that-does-not-exist:generateContent: [404 Not Foun
+========== server process stopped ==========
+
+========== server restarted (same database) ==========
+MongoDB connected (database: week3_conversations_evidence)
+Tutor API listening on http://localhost:4313
+[model input] stage=mongodb conversationId=chat-js history=4
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure happens when a function "remembers" the variables from the place where it was cr..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."
+  5. assistant "You said your preferred language is JavaScript."
+  6. user      "Which language do I prefer and which topic am I learning? Answer in one sentence."   <- current prompt
+========== server process stopped ==========
+
+========== server started with an unreachable database (mongodb://127.0.0.1:27099) ==========
+MongoDB connection failed: connect ECONNREFUSED 127.0.0.1:27099. Retrying in 5 s.
+Tutor API listening on http://localhost:4313
+[database error] read history: Cannot call `messages.find()` before initial connection is complete if `bufferCommands = false`. Make sure you `await mongoose.connect()` if you have `bufferCom
+[database error] list conversations: Cannot call `conversations.find()` before initial connection is complete if `bufferCommands = false`. Make sure you `await mongoose.connect()` if you have `buff
+[database error] read messages: Cannot call `conversations.findOne()` before initial connection is complete if `bufferCommands = false`. Make sure you `await mongoose.connect()` if you have `b
+========== server process stopped ==========

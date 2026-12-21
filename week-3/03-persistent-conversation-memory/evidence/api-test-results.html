@@ -1,0 +1,234 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Assignment 03: Persistent AI Conversation History (live API tests)</title><style>
+body{font-family:system-ui,-apple-system,sans-serif;background:#f4f5f7;margin:0;padding:24px;color:#1f2933}
+h1{font-size:20px;margin:0 0 4px} .sub{color:#52606d;font-size:13px;margin-bottom:18px}
+section{background:#fff;border:1px solid #d9dee5;border-radius:10px;padding:16px;margin-bottom:22px;width:1180px}
+h2{font-size:16px;margin:0 0 12px;color:#334e68}
+.card{border:1px solid #e1e5ea;border-radius:8px;margin-bottom:12px;overflow:hidden}
+.head{display:flex;gap:10px;align-items:center;background:#f8f9fb;padding:8px 12px;border-bottom:1px solid #e1e5ea;font-size:13px}
+.method{font-weight:700;color:#fff;border-radius:4px;padding:2px 7px;font-size:12px}
+.POST{background:#e67e22}.DELETE{background:#c0392b}.GET{background:#27ae60}
+.path{font-family:ui-monospace,monospace}.title{margin-left:auto;color:#52606d}
+.verdict{font-weight:700;border-radius:4px;padding:2px 7px;font-size:12px}.PASS{background:#d4f5dd;color:#18753a}.FAIL{background:#fde2e2;color:#b42318}
+.cols{display:grid;grid-template-columns:1fr 1fr 1.25fr}
+.col{padding:8px 12px;border-right:1px solid #eef0f3;min-width:0}.col:last-child{border-right:none}
+.label{font-size:11px;text-transform:uppercase;color:#7b8794;font-weight:700;margin-bottom:4px}
+pre{margin:0;font-size:11.5px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,monospace}
+.status{font-weight:700;font-size:12px}.ok{color:#18753a}.warn{color:#b7791f}.bad{color:#b42318}
+.checks{font-size:12px;padding:6px 12px;background:#fbfcfd;border-top:1px solid #eef0f3}
+</style></head><body><h1>Assignment 03: Persistent AI Conversation History (live API tests)</h1>
+<div class="sub">18/18 cases passed · model gemini-3.1-flash-lite · generated 2026-12-21T06:22:08.385Z · synthetic data, no credentials</div><section data-group="persistence-and-isolation"><h2>Persistence and isolation</h2><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">P1 · Fresh ID, successful first turn</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-js",
+  "prompt": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny example."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 23458 ms</div><pre>{
+  "conversationId": "chat-js",
+  "response": "A closure happens when a function \"remembers\" the variables from the place where it was created, even after that outer place has finished running.\n\nThink of it like a backpack: the inner function carries a backpack containing the variables from its parent function, so it can use them later!\n\nHere is a tiny example:\n\n```javascript\nfunction createGreeting(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst greetJohn = createGreeting(\"John\");\ngreetJohn(); // Output: Hello, John\n```\n\nEven though `createGreeting` finished running, `greetJohn` still remembers that `name` was \"John\" because of the closure! Does that make sense?"
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>[model input] stage=mongodb conversationId=chat-js history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 0 previous messages &nbsp; ✅ 1 conversation document(s) in total &nbsp; ✅ 2 message documents for chat-js &nbsp; ✅ title = first prompt (max 100 chars)</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">P2 · Second turn, same ID: same metadata, four messages</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-js",
+  "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 705 ms</div><pre>{
+  "conversationId": "chat-js",
+  "response": "You said your preferred language is JavaScript."
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>[model input] stage=mongodb conversationId=chat-js history=2
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure happens when a function "remembers" the variables from the place where it was cr..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 2 previous messages &nbsp; ✅ reply mentions "JavaScript" &nbsp; ✅ 1 conversation document(s) in total &nbsp; ✅ 4 message documents for chat-js &nbsp; ✅ title and createdAt unchanged, updatedAt newer</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">P3 · Different ID: no messages from the first conversation</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-py",
+  "prompt": "My preferred language is Python. In one sentence: what did we talk about before this message?"
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 847 ms</div><pre>{
+  "conversationId": "chat-py",
+  "response": "We haven't discussed anything yet, as this is our first interaction!"
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>[model input] stage=mongodb conversationId=chat-py history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is Python. In one sentence: what did we talk about before this messa..."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 0 previous messages &nbsp; ✅ chat-js text is not in the model input &nbsp; ✅ 2 conversation document(s) in total &nbsp; ✅ 2 message documents for chat-py &nbsp; ✅ 4 message documents for chat-js</div></div></section><section data-group="history-api"><h2>History API</h2><div class="card"><div class="head"><span class="method GET">GET</span><span class="path">/api/conversations</span>
+<span class="title">P4 · List conversations, latest activity first</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>(no body)</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 10 ms</div><pre>[
+  {
+    "id": "chat-py",
+    "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+    "updatedAt": "2026-12-21T06:21:43.493Z"
+  },
+  {
+    "id": "chat-js",
+    "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+    "updatedAt": "2026-12-21T06:21:37.982Z"
+  }
+]</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model was not called &nbsp; ✅ order is chat-py, chat-js &nbsp; ✅ each item has only id, title, updatedAt &nbsp; ✅ titles are the first prompts</div></div><div class="card"><div class="head"><span class="method GET">GET</span><span class="path">/api/conversations/chat-js/messages</span>
+<span class="title">P5 · Read an existing conversation in chronological order</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>(no body)</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 17 ms</div><pre>{
+  "conversationId": "chat-js",
+  "messages": [
+    {
+      "role": "user",
+      "content": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny example."
+    },
+    {
+      "role": "assistant",
+      "content": "A closure happens when a function \"remembers\" the variables from the place where it was created, even after that outer place has finished running.\n\nThink of it like a backpack: the inner function carries a backpack containing the variables from its parent function, so it can use them later!\n\nHere is a tiny example:\n\n```javascript\nfunction createGreeting(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst greetJohn = createGreeting(\"John\");\ngreetJohn(); // Output: Hello, John\n```\n\nEven though `createGreeting` finished running, `greetJohn` still remembers that `name` was \"John\" because of the closure! Does that make sense?"
+    },
+    {
+      "role": "user",
+      "content": "Which programming language did I say I prefer? Answer in one sentence."
+    },
+    {
+      "role": "assistant",
+      "content": "You said your preferred language is JavaScript."
+    }
+  ]
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model was not called &nbsp; ✅ 4 messages: user, assistant, user, assistant &nbsp; ✅ first message is the first prompt &nbsp; ✅ messages contain only role and content</div></div><div class="card"><div class="head"><span class="method GET">GET</span><span class="path">/api/conversations/unknown-conversation/messages</span>
+<span class="title">P6 · Read an unknown conversation</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>(no body)</pre></div>
+<div class="col"><div class="label">Response <span class="status warn">404</span> · 8 ms</div><pre>{
+  "error": "Conversation not found."
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 404 &nbsp; ✅ model was not called</div></div><div class="card"><div class="head"><span class="method GET">GET</span><span class="path">/api/conversations/bad%20id!/messages</span>
+<span class="title">P7 · Read with an invalid ID</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>(no body)</pre></div>
+<div class="col"><div class="label">Response <span class="status warn">400</span> · 3 ms</div><pre>{
+  "error": "conversationId must be 1-100 letters, digits, hyphens or underscores."
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 400</div></div></section><section data-group="failures-and-validation"><h2>Failures and validation</h2><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">F1 · Provider failure: no new successful turn written</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>X-Simulate-Provider-Failure: true
+{
+  "conversationId": "chat-js",
+  "prompt": "Give me one short practice exercise about closures."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status bad">502</span> · 218 ms</div><pre>{
+  "error": "The AI tutor could not generate a response. Please try again."
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>[model input] stage=mongodb conversationId=chat-js history=4
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure happens when a function "remembers" the variables from the place where it was cr..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."
+  5. assistant "You said your preferred language is JavaScript."
+  6. user      "Give me one short practice exercise about closures."   &lt;- current prompt
+[provider error] conversationId=chat-js: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/model-that-does-not-exist:generateContent: [404 Not Foun</pre></div></div>
+<div class="checks">✅ HTTP 502 &nbsp; ✅ model received 4 previous messages &nbsp; ✅ 4 message documents for chat-js &nbsp; ✅ chat-js updatedAt unchanged</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">F2 · Missing conversationId</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "prompt": "Explain closures."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status warn">400</span> · 6 ms</div><pre>{
+  "error": "conversationId is required."
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 400 &nbsp; ✅ model was not called &nbsp; ✅ 2 conversation document(s) in total</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">F3 · Empty prompt</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-new",
+  "prompt": "  "
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status warn">400</span> · 3 ms</div><pre>{
+  "error": "prompt must be a non-empty string."
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 400 &nbsp; ✅ model was not called &nbsp; ✅ 2 conversation document(s) in total</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">F4 · Invalid conversationId characters</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat/../x",
+  "prompt": "Hello"
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status warn">400</span> · 4 ms</div><pre>{
+  "error": "conversationId must be 1-100 letters, digits, hyphens or underscores."
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 400 &nbsp; ✅ model was not called &nbsp; ✅ 2 conversation document(s) in total</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">F5 · Malformed JSON</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{"conversationId": "chat-js", </pre></div>
+<div class="col"><div class="label">Response <span class="status warn">400</span> · 5 ms</div><pre>{
+  "error": "Request body must be valid JSON."
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 400 &nbsp; ✅ model was not called</div></div></section><section data-group="restart-persistence"><h2>Restart persistence</h2><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">R1 · After restart, stored history informs the reply</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-js",
+  "prompt": "Which language do I prefer and which topic am I learning? Answer in one sentence."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 952 ms</div><pre>{
+  "conversationId": "chat-js",
+  "response": "You prefer JavaScript and you are learning about closures."
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>[model input] stage=mongodb conversationId=chat-js history=4
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure happens when a function "remembers" the variables from the place where it was cr..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."
+  5. assistant "You said your preferred language is JavaScript."
+  6. user      "Which language do I prefer and which topic am I learning? Answer in one sentence."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 4 previous messages &nbsp; ✅ reply mentions "JavaScript" &nbsp; ✅ reply mentions "closure" &nbsp; ✅ 6 message documents for chat-js</div></div><div class="card"><div class="head"><span class="method GET">GET</span><span class="path">/api/conversations</span>
+<span class="title">R2 · List after restart: chat-js is now the latest</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>(no body)</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 13 ms</div><pre>[
+  {
+    "id": "chat-js",
+    "title": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a tiny",
+    "updatedAt": "2026-12-21T06:21:57.157Z"
+  },
+  {
+    "id": "chat-py",
+    "title": "My preferred language is Python. In one sentence: what did we talk about before this message?",
+    "updatedAt": "2026-12-21T06:21:43.493Z"
+  }
+]</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ order is chat-js, chat-py</div></div></section><section data-group="database-unavailable"><h2>Database unavailable</h2><div class="card"><div class="head"><span class="method GET">GET</span><span class="path">/api/health</span>
+<span class="title">D1 · Health shows the database is disconnected</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>(no body)</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 3 ms</div><pre>{
+  "status": "ok",
+  "database": "disconnected"
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ database: disconnected</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">D2 · Chat request: controlled 500, model not called</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-js",
+  "prompt": "Are you there?"
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status bad">500</span> · 16 ms</div><pre>{
+  "error": "Database error. Nothing was saved; please try again."
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>[database error] read history: Cannot call `messages.find()` before initial connection is complete if `bufferCommands = false`. Make sure you `await mongoose.connect()` if you have `bufferCom</pre></div></div>
+<div class="checks">✅ HTTP 500 &nbsp; ✅ model was not called &nbsp; ✅ error message, no response field &nbsp; ✅ 6 message documents for chat-js</div></div><div class="card"><div class="head"><span class="method GET">GET</span><span class="path">/api/conversations</span>
+<span class="title">D3 · List conversations: controlled 500</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>(no body)</pre></div>
+<div class="col"><div class="label">Response <span class="status bad">500</span> · 3 ms</div><pre>{
+  "error": "Database error. Nothing was saved; please try again."
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>[database error] list conversations: Cannot call `conversations.find()` before initial connection is complete if `bufferCommands = false`. Make sure you `await mongoose.connect()` if you have `buff</pre></div></div>
+<div class="checks">✅ HTTP 500</div></div><div class="card"><div class="head"><span class="method GET">GET</span><span class="path">/api/conversations/chat-js/messages</span>
+<span class="title">D4 · Read messages: controlled 500</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>(no body)</pre></div>
+<div class="col"><div class="label">Response <span class="status bad">500</span> · 6 ms</div><pre>{
+  "error": "Database error. Nothing was saved; please try again."
+}</pre></div>
+<div class="col"><div class="label">Server output: model input / errors</div><pre>[database error] read messages: Cannot call `conversations.findOne()` before initial connection is complete if `bufferCommands = false`. Make sure you `await mongoose.connect()` if you have `b</pre></div></div>
+<div class="checks">✅ HTTP 500</div></div></section></body></html>
