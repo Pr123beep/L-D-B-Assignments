@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+
+# environment (real keys never get committed)
+.env
+.env.*
+!.env.example
+
+# builds and logs
+dist/
+build/
+coverage/
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.vscode/
