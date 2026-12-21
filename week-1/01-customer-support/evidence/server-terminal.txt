@@ -1,0 +1,16 @@
+# Terminal output of the two server instances during the test run
+
+## node src/server.js  (normal instance, port 3001)
+Customer support API listening on http://localhost:3001 (model: gemini-3.5-flash-lite)
+[support] reply drafted for tone=professional (243 chars)
+[support] reply drafted for tone=apologetic (350 chars)
+[support] reply drafted for tone=friendly (436 chars)
+[support] reply drafted for tone=friendly (355 chars)
+[support] reply drafted for tone=professional (285 chars)
+[support] reply drafted for tone=apologetic (491 chars)
+[support] reply drafted for tone=professional (436 chars)
+[support] reply drafted for tone=professional (325 chars)
+
+## GEMINI_API_KEY=invalid-key-for-testing PORT=4001 node src/server.js  (failure-simulation instance)
+Customer support API listening on http://localhost:4001 (model: gemini-3.5-flash-lite)
+Gemini call failed: {"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"API_KEY_INVALID","domain":"googleapis.com","metadata":{"service":"generativelanguage.googleapis.com"}},{"@type":"type.googleapis.com/google.rpc.LocalizedMessage","locale":"en-US","message":"API key not valid. Please pass a valid API key."}]}}
