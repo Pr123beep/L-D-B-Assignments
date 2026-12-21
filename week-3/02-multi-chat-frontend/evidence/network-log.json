@@ -1,0 +1,104 @@
+{
+  "finishedAt": "2026-12-21T06:15:05.902Z",
+  "chatA": "0a7d9737-ac34-4167-8559-2a4e69d09e81",
+  "chatB": "a5c85164-f72b-42b2-b5c1-a5d555b18597",
+  "requests": [
+    {
+      "step": "C1 chat A message 1",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "0a7d9737-ac34-4167-8559-2a4e69d09e81",
+        "prompt": "My preferred language is JavaScript and I am preparing for a React interview."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "0a7d9737-ac34-4167-8559-2a4e69d09e81",
+        "response": "That's exciting! To help you prepare, let's talk about **React State**.\n\nState is simply an object that stores data that changes over time, like a user's input or a toggle button. When the state changes, React automatically updates the UI to reflect those changes.\n\nIn functional components, we use the `useState` hook to manage this. Here is how you initialize it:\n\n```javascript\nconst [count, setCount] = useState(0);\n```\n\nIn this example, `count` is the current value, and `setCount` is a function you call to update that value. React will then \"re-render\" the component so the screen shows the new number.\n\nDo you have a specific React topic you'd like to dive into next?"
+      },
+      "modelInputTrace": "[model input] stage=map conversationId=0a7d9737-ac34-4167-8559-2a4e69d09e81 history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript and I am preparing for a React interview.\"   <- current prompt"
+    },
+    {
+      "step": "C1 chat A message 2",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "0a7d9737-ac34-4167-8559-2a4e69d09e81",
+        "prompt": "In one sentence, what is a React hook?"
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "0a7d9737-ac34-4167-8559-2a4e69d09e81",
+        "response": "A React hook is a special function that allows you to \"hook into\" React features, such as managing state or performing side effects, inside your functional components."
+      },
+      "modelInputTrace": "[model input] stage=map conversationId=0a7d9737-ac34-4167-8559-2a4e69d09e81 history=2\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript and I am preparing for a React interview.\"\n  3. assistant \"That's exciting! To help you prepare, let's talk about **React State**. State is simply an...\"\n  4. user      \"In one sentence, what is a React hook?\"   <- current prompt"
+    },
+    {
+      "step": "C3 chat B question about chat A",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "a5c85164-f72b-42b2-b5c1-a5d555b18597",
+        "prompt": "Which programming language did I say I prefer, and what am I preparing for?"
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "a5c85164-f72b-42b2-b5c1-a5d555b18597",
+        "response": "You haven't told me your preferred programming language or what you are preparing for yet! \n\nSince we are just getting started, I don't have that information in our conversation history. If you share those details with me, I’d be happy to help you practice and explain any concepts you're working on. What language are you interested in, and what is your goal?"
+      },
+      "modelInputTrace": "[model input] stage=map conversationId=a5c85164-f72b-42b2-b5c1-a5d555b18597 history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"Which programming language did I say I prefer, and what am I preparing for?\"   <- current prompt"
+    },
+    {
+      "step": "C4 chat A follow-up",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "0a7d9737-ac34-4167-8559-2a4e69d09e81",
+        "prompt": "Give me one more tip for that interview, in one sentence."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "0a7d9737-ac34-4167-8559-2a4e69d09e81",
+        "response": "Remember that props are read-only and passed from parent to child, while state is managed internally by the component itself."
+      },
+      "modelInputTrace": "[model input] stage=map conversationId=0a7d9737-ac34-4167-8559-2a4e69d09e81 history=4\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript and I am preparing for a React interview.\"\n  3. assistant \"That's exciting! To help you prepare, let's talk about **React State**. State is simply an...\"\n  4. user      \"In one sentence, what is a React hook?\"\n  5. assistant \"A React hook is a special function that allows you to \"hook into\" React features, such as ...\"\n  6. user      \"Give me one more tip for that interview, in one sentence.\"   <- current prompt"
+    },
+    {
+      "step": "C5 chat A message while switching to B",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "0a7d9737-ac34-4167-8559-2a4e69d09e81",
+        "prompt": "Name one common React interview question."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "0a7d9737-ac34-4167-8559-2a4e69d09e81",
+        "response": "A very common interview question is: **\"What is the difference between `useEffect` and `useLayoutEffect`?\"** \n\nInterviewers love this because it tests whether you understand how React updates the screen. Specifically, `useEffect` runs asynchronously *after* the browser has painted the screen, whereas `useLayoutEffect` runs synchronously *before* the browser paints, which is useful if you need to perform DOM measurements or prevent visual flickering."
+      },
+      "modelInputTrace": "[model input] stage=map conversationId=0a7d9737-ac34-4167-8559-2a4e69d09e81 history=6\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript and I am preparing for a React interview.\"\n  3. assistant \"That's exciting! To help you prepare, let's talk about **React State**. State is simply an...\"\n  4. user      \"In one sentence, what is a React hook?\"\n  5. assistant \"A React hook is a special function that allows you to \"hook into\" React features, such as ...\"\n  6. user      \"Give me one more tip for that interview, in one sentence.\"\n  7. assistant \"Remember that props are read-only and passed from parent to child, while state is managed ...\"\n  8. user      \"Name one common React interview question.\"   <- current prompt"
+    },
+    {
+      "step": "C6 chat B request that fails with 502",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "requestBody": {
+        "conversationId": "a5c85164-f72b-42b2-b5c1-a5d555b18597",
+        "prompt": "Explain closures in one sentence."
+      },
+      "status": 502,
+      "responseBody": {
+        "error": "The AI tutor could not generate a response. Please try again."
+      },
+      "modelInputTrace": "[model input] stage=map conversationId=a5c85164-f72b-42b2-b5c1-a5d555b18597 history=2\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"Which programming language did I say I prefer, and what am I preparing for?\"\n  3. assistant \"You haven't told me your preferred programming language or what you are preparing for yet!...\"\n  4. user      \"Explain closures in one sentence.\"   <- current prompt\n[provider error] stage=map conversationId=a5c85164-f72b-42b2-b5c1-a5d555b18597: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/model-that-does-not-exist:generateContent: [404 Not Foun"
+    },
+    {
+      "step": "C8 delete chat B",
+      "method": "DELETE",
+      "path": "/api/tutor/conversations/a5c85164-f72b-42b2-b5c1-a5d555b18597",
+      "requestBody": null,
+      "status": 204,
+      "responseBody": null
+    }
+  ]
+}

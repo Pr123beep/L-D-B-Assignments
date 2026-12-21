@@ -1,0 +1,35 @@
+Tutor API listening on http://localhost:4321
+Memory is a Map in this process's RAM: it is lost when the server stops.
+[model input] stage=map conversationId=0a7d9737-ac34-4167-8559-2a4e69d09e81 history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript and I am preparing for a React interview."   <- current prompt
+[model input] stage=map conversationId=0a7d9737-ac34-4167-8559-2a4e69d09e81 history=2
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript and I am preparing for a React interview."
+  3. assistant "That's exciting! To help you prepare, let's talk about **React State**. State is simply an..."
+  4. user      "In one sentence, what is a React hook?"   <- current prompt
+[model input] stage=map conversationId=a5c85164-f72b-42b2-b5c1-a5d555b18597 history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "Which programming language did I say I prefer, and what am I preparing for?"   <- current prompt
+[model input] stage=map conversationId=0a7d9737-ac34-4167-8559-2a4e69d09e81 history=4
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript and I am preparing for a React interview."
+  3. assistant "That's exciting! To help you prepare, let's talk about **React State**. State is simply an..."
+  4. user      "In one sentence, what is a React hook?"
+  5. assistant "A React hook is a special function that allows you to "hook into" React features, such as ..."
+  6. user      "Give me one more tip for that interview, in one sentence."   <- current prompt
+[model input] stage=map conversationId=0a7d9737-ac34-4167-8559-2a4e69d09e81 history=6
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript and I am preparing for a React interview."
+  3. assistant "That's exciting! To help you prepare, let's talk about **React State**. State is simply an..."
+  4. user      "In one sentence, what is a React hook?"
+  5. assistant "A React hook is a special function that allows you to "hook into" React features, such as ..."
+  6. user      "Give me one more tip for that interview, in one sentence."
+  7. assistant "Remember that props are read-only and passed from parent to child, while state is managed ..."
+  8. user      "Name one common React interview question."   <- current prompt
+[model input] stage=map conversationId=a5c85164-f72b-42b2-b5c1-a5d555b18597 history=2
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "Which programming language did I say I prefer, and what am I preparing for?"
+  3. assistant "You haven't told me your preferred programming language or what you are preparing for yet!..."
+  4. user      "Explain closures in one sentence."   <- current prompt
+[provider error] stage=map conversationId=a5c85164-f72b-42b2-b5c1-a5d555b18597: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/model-that-does-not-exist:generateContent: [404 Not Foun
