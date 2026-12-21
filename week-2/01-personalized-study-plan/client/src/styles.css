@@ -22,6 +22,8 @@ label { display: grid; gap: 5px; font-weight: 600; font-size: 14px; margin-botto
 input, select, textarea { border: 1px solid #d5d9e6; border-radius: 8px; padding: 9px 11px; background: #fff; font-weight: 400; }
 .panel { background: #fff; border: 1px solid #e3e6f0; border-radius: 14px; padding: 22px; margin-bottom: 22px; }
 .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 16px; align-items: end; }
+.grid-form > label { min-width: 0; }
+.grid-form input, .grid-form select { width: 100%; min-width: 0; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
 article { background: #fff; border: 1px solid #e3e6f0; border-radius: 14px; padding: 18px; }
