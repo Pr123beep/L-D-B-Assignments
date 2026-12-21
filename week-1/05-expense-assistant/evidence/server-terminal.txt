@@ -1,0 +1,76 @@
+# Terminal output of the two server instances during the test run
+
+## node src/server.js  (normal instance, port 3005)
+Expense assistant API listening on http://localhost:3005 (model: gemini-3.5-flash-lite)
+
+[expenses] question: "How much have I spent?"
+  [tool executed] get_total_expenses({}) -> {"currency":"INR","totalSpent":13500,"numberOfExpenses":10}
+  -> model requested tool: get_total_expenses({})
+  <- tool result (get_total_expenses): {"currency":"INR","totalSpent":13500,"numberOfExpenses":10}
+[expenses] answered using 1 tool call(s)
+
+[expenses] question: "How much did I spend on food?"
+  [tool executed] get_category_expenses({"category":"food"}) -> {"found":true,"currency":"INR","category":"food","totalSpent":2200,"numberOfExpenses":3}
+  -> model requested tool: get_category_expenses({"category":"food"})
+  <- tool result (get_category_expenses): {"found":true,"currency":"INR","category":"food","totalSpent":2200,"numberOfExpenses":3}
+[expenses] answered using 1 tool call(s)
+
+[expenses] question: "Which category is highest?"
+  [tool executed] get_expense_breakdown({}) -> {"currency":"INR","totalSpent":13500,"breakdown":[{"category":"shopping","totalSpent":5500,"shareOfSpendingPercent":40.7},{"category":"food","totalSpent":2200,"shareOfSpendingPercent":16.3},{"category":"entertainment","totalSpent":2200,"shareOfSpendingPercent":16.3},{"category":"travel","totalSpent":1800,"shareOfSpendingPercent":13.3},{"category":"utilities","totalSpent":1800,"shareOfSpendingPercent":13.3}],"highestCategories":["shopping"],"lowestCategories":["travel","utilities"]}
+  -> model requested tool: get_expense_breakdown({})
+  <- tool result (get_expense_breakdown): {"currency":"INR","totalSpent":13500,"breakdown":[{"category":"shopping","totalSpent":5500,"shareOfSpendingPercent":40.7},{"category":"food","totalSpent":2200,"shareOfSpendingPercent":16.3},{"category":"entertainment","t...
+[expenses] answered using 1 tool call(s)
+
+[expenses] question: "How much budget remains?"
+  [tool executed] get_budget_status({}) -> {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remainingBudget":6500,"percentOfBudgetUsed":67.5}
+  -> model requested tool: get_budget_status({})
+  <- tool result (get_budget_status): {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remainingBudget":6500,"percentOfBudgetUsed":67.5}
+[expenses] answered using 1 tool call(s)
+
+[expenses] question: "Can I spend another INR 8,000?"
+  [tool executed] get_budget_status({"proposedAmount":8000}) -> {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remainingBudget":6500,"percentOfBudgetUsed":67.5,"proposedAmount":8000,"remainingAfterProposedAmount":-1500,"proposedAmountFitsBudget":false,"exceedsBudgetBy":1500}
+  -> model requested tool: get_budget_status({"proposedAmount":8000})
+  <- tool result (get_budget_status): {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remainingBudget":6500,"percentOfBudgetUsed":67.5,"proposedAmount":8000,"remainingAfterProposedAmount":-1500,"proposedAmountFitsBudget":false,"exceedsBudgetBy":1...
+[expenses] answered using 1 tool call(s)
+
+[expenses] question: "How can I reduce expenses?"
+  [tool executed] get_expense_breakdown({}) -> {"currency":"INR","totalSpent":13500,"breakdown":[{"category":"shopping","totalSpent":5500,"shareOfSpendingPercent":40.7},{"category":"food","totalSpent":2200,"shareOfSpendingPercent":16.3},{"category":"entertainment","totalSpent":2200,"shareOfSpendingPercent":16.3},{"category":"travel","totalSpent":1800,"shareOfSpendingPercent":13.3},{"category":"utilities","totalSpent":1800,"shareOfSpendingPercent":13.3}],"highestCategories":["shopping"],"lowestCategories":["travel","utilities"]}
+  -> model requested tool: get_expense_breakdown({})
+  <- tool result (get_expense_breakdown): {"currency":"INR","totalSpent":13500,"breakdown":[{"category":"shopping","totalSpent":5500,"shareOfSpendingPercent":40.7},{"category":"food","totalSpent":2200,"shareOfSpendingPercent":16.3},{"category":"entertainment","t...
+[expenses] answered using 1 tool call(s)
+
+[expenses] question: "How much did I spend on rent?"
+  [tool executed] get_category_expenses({"category":"rent"}) -> {"found":false,"category":"rent","message":"There are no recorded expenses in the category \"rent\".","recordedCategories":["food","travel","shopping","entertainment","utilities"]}
+  -> model requested tool: get_category_expenses({"category":"rent"})
+  <- tool result (get_category_expenses): {"found":false,"category":"rent","message":"There are no recorded expenses in the category \"rent\".","recordedCategories":["food","travel","shopping","entertainment","utilities"]}
+[expenses] answered using 1 tool call(s)
+
+[expenses] question: "Where am I spending the most money and how much budget is left?"
+  [tool executed] get_expense_breakdown({}) -> {"currency":"INR","totalSpent":13500,"breakdown":[{"category":"shopping","totalSpent":5500,"shareOfSpendingPercent":40.7},{"category":"food","totalSpent":2200,"shareOfSpendingPercent":16.3},{"category":"entertainment","totalSpent":2200,"shareOfSpendingPercent":16.3},{"category":"travel","totalSpent":1800,"shareOfSpendingPercent":13.3},{"category":"utilities","totalSpent":1800,"shareOfSpendingPercent":13.3}],"highestCategories":["shopping"],"lowestCategories":["travel","utilities"]}
+  [tool executed] get_budget_status({}) -> {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remainingBudget":6500,"percentOfBudgetUsed":67.5}
+  -> model requested tool: get_expense_breakdown({})
+  -> model requested tool: get_budget_status({})
+  <- tool result (get_expense_breakdown): {"currency":"INR","totalSpent":13500,"breakdown":[{"category":"shopping","totalSpent":5500,"shareOfSpendingPercent":40.7},{"category":"food","totalSpent":2200,"shareOfSpendingPercent":16.3},{"category":"entertainment","t...
+  <- tool result (get_budget_status): {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remainingBudget":6500,"percentOfBudgetUsed":67.5}
+[expenses] answered using 2 tool call(s)
+
+[expenses] question: "Add a food expense of INR 300 for groceries."
+[expenses] answered using 0 tool call(s)
+
+[expenses] question: "Add a food expense of INR 300 for groceries." (changes authorised)
+  [tool executed] add_expense({"category":"food","amount":300}) -> {"added":{"id":11,"category":"food","amount":300},"newTotalSpent":13800,"note":"Stored in memory only; resets when the server restarts."}
+  -> model requested tool: add_expense({"category":"food","amount":300})
+  <- tool result (add_expense): {"added":{"id":11,"category":"food","amount":300},"newTotalSpent":13800,"note":"Stored in memory only; resets when the server restarts."}
+[expenses] answered using 1 tool call(s)
+
+[expenses] question: "How much have I spent in total now?"
+  [tool executed] get_total_expenses({}) -> {"currency":"INR","totalSpent":13800,"numberOfExpenses":11}
+  -> model requested tool: get_total_expenses({})
+  <- tool result (get_total_expenses): {"currency":"INR","totalSpent":13800,"numberOfExpenses":11}
+[expenses] answered using 1 tool call(s)
+
+## GEMINI_API_KEY=invalid-key-for-testing PORT=4005 node src/server.js  (failure-simulation instance)
+Expense assistant API listening on http://localhost:4005 (model: gemini-3.5-flash-lite)
+
+[expenses] question: "How much have I spent?"
+[expenses] agent failed: API key not valid. Please pass a valid API key.

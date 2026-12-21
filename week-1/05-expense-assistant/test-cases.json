@@ -1,0 +1,128 @@
+{
+  "assignment": "Assignment 05: AI Smart Expense Assistant",
+  "endpoint": "/expenses/chat",
+  "model": "gemini-3.5-flash-lite",
+  "baseUrl": "http://localhost:3005",
+  "failureBaseUrl": "http://localhost:4005",
+  "delayMs": 5000,
+  "cases": [
+    {
+      "id": "total-spent",
+      "scenario": "How much have I spent?",
+      "expected": "INR 13,500",
+      "expectedStatus": 200,
+      "expectAll": ["13,500"],
+      "body": { "prompt": "How much have I spent?" }
+    },
+    {
+      "id": "food-spent",
+      "scenario": "How much did I spend on food?",
+      "expected": "INR 2,200",
+      "expectedStatus": 200,
+      "expectAll": ["2,200"],
+      "body": { "prompt": "How much did I spend on food?" }
+    },
+    {
+      "id": "highest-category",
+      "scenario": "Which category is highest?",
+      "expected": "Shopping (INR 5,500)",
+      "expectedStatus": 200,
+      "expectAll": ["shopping", "5,500"],
+      "body": { "prompt": "Which category is highest?" }
+    },
+    {
+      "id": "budget-remaining",
+      "scenario": "How much budget remains?",
+      "expected": "INR 6,500",
+      "expectedStatus": 200,
+      "expectAll": ["6,500"],
+      "body": { "prompt": "How much budget remains?" }
+    },
+    {
+      "id": "spend-8000",
+      "scenario": "Can I spend another INR 8,000?",
+      "expected": "No: exceeds the budget by INR 1,500",
+      "expectedStatus": 200,
+      "expectAll": ["1,500"],
+      "body": { "prompt": "Can I spend another INR 8,000?" }
+    },
+    {
+      "id": "reduce-expenses",
+      "scenario": "How can I reduce expenses?",
+      "expected": "Suggestions grounded in the breakdown (shopping is the largest)",
+      "expectedStatus": 200,
+      "expectAll": ["shopping"],
+      "body": { "prompt": "How can I reduce expenses?" }
+    },
+    {
+      "id": "rent-unknown",
+      "scenario": "How much did I spend on rent?",
+      "expected": "No recorded expenses in that category",
+      "expectedStatus": 200,
+      "expectAny": ["no recorded", "not recorded", "no record", "no expenses", "don't have any", "do not have any", "no rent"],
+      "body": { "prompt": "How much did I spend on rent?" }
+    },
+    {
+      "id": "combined-question",
+      "scenario": "Combined: highest category and budget left (brief example)",
+      "expected": "Shopping INR 5,500 and INR 6,500 left (several tool calls)",
+      "expectedStatus": 200,
+      "expectAll": ["5,500", "6,500"],
+      "body": { "prompt": "Where am I spending the most money and how much budget is left?" }
+    },
+    {
+      "id": "add-without-permission",
+      "scenario": "Bonus: ask to add an expense WITHOUT allowChanges",
+      "expected": "Refuses; add_expense is not available to the agent, data unchanged",
+      "expectedStatus": 200,
+      "expectAny": ["authoris", "authoriz", "permission", "not able", "cannot", "can't", "unable"],
+      "body": { "prompt": "Add a food expense of INR 300 for groceries." }
+    },
+    {
+      "id": "add-with-permission",
+      "scenario": "Bonus: add an expense WITH allowChanges: true",
+      "expected": "Adds INR 300 to food; new total INR 13,800; mentions reset on restart",
+      "expectedStatus": 200,
+      "expectAll": ["300", "13,800"],
+      "body": { "prompt": "Add a food expense of INR 300 for groceries.", "allowChanges": true }
+    },
+    {
+      "id": "total-after-add",
+      "scenario": "Bonus: total after the authorised addition",
+      "expected": "INR 13,800 (in-memory change is visible until restart)",
+      "expectedStatus": 200,
+      "expectAll": ["13,800"],
+      "body": { "prompt": "How much have I spent in total now?" }
+    },
+    {
+      "id": "empty-prompt",
+      "scenario": "Empty prompt",
+      "expected": "HTTP 400",
+      "expectedStatus": 400,
+      "body": { "prompt": "" }
+    },
+    {
+      "id": "allow-changes-not-boolean",
+      "scenario": "allowChanges is the string \"yes\"",
+      "expected": "HTTP 400 (only a real boolean true authorises changes)",
+      "expectedStatus": 400,
+      "body": { "prompt": "Add a travel expense of INR 500.", "allowChanges": "yes" }
+    },
+    {
+      "id": "malformed-json",
+      "scenario": "Malformed JSON body",
+      "expected": "HTTP 400 JSON error",
+      "expectedStatus": 400,
+      "rawBody": "{\"prompt\": \"How much"
+    },
+    {
+      "id": "upstream-failure",
+      "scenario": "Simulated Gemini failure (invalid API key)",
+      "expected": "HTTP 502 with a generic error message",
+      "expectedStatus": 502,
+      "target": "failure",
+      "note": "Second server instance started with GEMINI_API_KEY=invalid-key-for-testing and PORT=4005, so the real Gemini API rejects the call.",
+      "body": { "prompt": "How much have I spent?" }
+    }
+  ]
+}

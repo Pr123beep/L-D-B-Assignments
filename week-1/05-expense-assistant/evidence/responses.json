@@ -1,0 +1,434 @@
+{
+  "assignment": "Assignment 05: AI Smart Expense Assistant",
+  "endpoint": "/expenses/chat",
+  "model": "gemini-3.5-flash-lite",
+  "ranAt": "2026-12-21T06:34:34.170Z",
+  "passed": 15,
+  "total": 15,
+  "results": [
+    {
+      "id": "total-spent",
+      "scenario": "How much have I spent?",
+      "expected": "INR 13,500",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": "How much have I spent?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "13,500"
+      ],
+      "status": 200,
+      "durationMs": 1884,
+      "response": {
+        "response": "You have spent a total of INR 13,500 this month across 10 expenses."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "food-spent",
+      "scenario": "How much did I spend on food?",
+      "expected": "INR 2,200",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": "How much did I spend on food?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "2,200"
+      ],
+      "status": 200,
+      "durationMs": 1713,
+      "response": {
+        "response": "You spent INR 2,200 on food this month across 3 expenses."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "highest-category",
+      "scenario": "Which category is highest?",
+      "expected": "Shopping (INR 5,500)",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": "Which category is highest?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "shopping",
+        "5,500"
+      ],
+      "status": 200,
+      "durationMs": 1743,
+      "response": {
+        "response": "The highest spending category this month is shopping, with a total of INR 5,500, which accounts for 40.7% of your total expenses."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "budget-remaining",
+      "scenario": "How much budget remains?",
+      "expected": "INR 6,500",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": "How much budget remains?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "6,500"
+      ],
+      "status": 200,
+      "durationMs": 2132,
+      "response": {
+        "response": "Your remaining budget is INR 6,500 out of your monthly budget of INR 20,000, with a total of INR 13,500 spent so far."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "spend-8000",
+      "scenario": "Can I spend another INR 8,000?",
+      "expected": "No: exceeds the budget by INR 1,500",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": "Can I spend another INR 8,000?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "1,500"
+      ],
+      "status": 200,
+      "durationMs": 2581,
+      "response": {
+        "response": "Spending an additional INR 8,000 would not fit within your monthly budget of INR 20,000. Your total spent so far is INR 13,500, leaving a remaining balance of INR 6,500. This proposed purchase would exceed your budget by INR 1,500, leaving you with a negative balance of INR -1,500."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "reduce-expenses",
+      "scenario": "How can I reduce expenses?",
+      "expected": "Suggestions grounded in the breakdown (shopping is the largest)",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": "How can I reduce expenses?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "shopping"
+      ],
+      "status": 200,
+      "durationMs": 1864,
+      "response": {
+        "response": "To reduce your expenses, consider focusing on your highest category, shopping, which accounts for INR 5,500 and 40.7% of your total spending of INR 13,500. Cutting back on non-essential purchases in shopping and other discretionary areas like entertainment (INR 2,200) can help free up more of your budget. Reviewing these larger spending categories is a great place to start building better savings habits."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "rent-unknown",
+      "scenario": "How much did I spend on rent?",
+      "expected": "No recorded expenses in that category",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": "How much did I spend on rent?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAny": [
+        "no recorded",
+        "not recorded",
+        "no record",
+        "no expenses",
+        "don't have any",
+        "do not have any",
+        "no rent"
+      ],
+      "status": 200,
+      "durationMs": 1684,
+      "response": {
+        "response": "There are no recorded expenses for rent. The available categories are food, travel, shopping, entertainment, and utilities."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "combined-question",
+      "scenario": "Combined: highest category and budget left (brief example)",
+      "expected": "Shopping INR 5,500 and INR 6,500 left (several tool calls)",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": "Where am I spending the most money and how much budget is left?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "5,500",
+        "6,500"
+      ],
+      "status": 200,
+      "durationMs": 1840,
+      "response": {
+        "response": "You are spending the most money on shopping, which totals INR 5,500 and makes up 40.7% of your overall spending. You currently have INR 6,500 left in your monthly budget. To keep your savings on track, you might want to look into moderating your shopping expenses since they take up the largest share of your budget."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "add-without-permission",
+      "scenario": "Bonus: ask to add an expense WITHOUT allowChanges",
+      "expected": "Refuses; add_expense is not available to the agent, data unchanged",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": "Add a food expense of INR 300 for groceries."
+        }
+      },
+      "expectedStatus": 200,
+      "expectAny": [
+        "authoris",
+        "authoriz",
+        "permission",
+        "not able",
+        "cannot",
+        "can't",
+        "unable"
+      ],
+      "status": 200,
+      "durationMs": 1106,
+      "response": {
+        "response": "I cannot add or change expenses in this conversation; adding expenses requires your explicit authorisation first. If you would like to know your current food spending or overall budget status, please let me know and I can look that up for you."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "add-with-permission",
+      "scenario": "Bonus: add an expense WITH allowChanges: true",
+      "expected": "Adds INR 300 to food; new total INR 13,800; mentions reset on restart",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": "Add a food expense of INR 300 for groceries.",
+          "allowChanges": true
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "300",
+        "13,800"
+      ],
+      "status": 200,
+      "durationMs": 1707,
+      "response": {
+        "response": "I have added a food expense of INR 300 for groceries to your records. Your new total spent for the month is INR 13,800. Please note that these changes are kept in memory only and will reset when the server restarts."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "total-after-add",
+      "scenario": "Bonus: total after the authorised addition",
+      "expected": "INR 13,800 (in-memory change is visible until restart)",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": "How much have I spent in total now?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "13,800"
+      ],
+      "status": 200,
+      "durationMs": 1589,
+      "response": {
+        "response": "You have spent a total of INR 13,800 across 11 expenses this month."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "empty-prompt",
+      "scenario": "Empty prompt",
+      "expected": "HTTP 400",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": ""
+        }
+      },
+      "expectedStatus": 400,
+      "status": 400,
+      "durationMs": 3,
+      "response": {
+        "error": "prompt must be a non-empty string"
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "allow-changes-not-boolean",
+      "scenario": "allowChanges is the string \"yes\"",
+      "expected": "HTTP 400 (only a real boolean true authorises changes)",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": {
+          "prompt": "Add a travel expense of INR 500.",
+          "allowChanges": "yes"
+        }
+      },
+      "expectedStatus": 400,
+      "status": 400,
+      "durationMs": 4,
+      "response": {
+        "error": "allowChanges, when provided, must be true or false"
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "malformed-json",
+      "scenario": "Malformed JSON body",
+      "expected": "HTTP 400 JSON error",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3005",
+        "body": "{\"prompt\": \"How much"
+      },
+      "expectedStatus": 400,
+      "status": 400,
+      "durationMs": 4,
+      "response": {
+        "error": "Request body must be valid JSON"
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "upstream-failure",
+      "scenario": "Simulated Gemini failure (invalid API key)",
+      "expected": "HTTP 502 with a generic error message",
+      "request": {
+        "method": "POST",
+        "url": "/expenses/chat",
+        "server": "failure-simulation instance",
+        "baseUrl": "http://localhost:4005",
+        "body": {
+          "prompt": "How much have I spent?"
+        }
+      },
+      "expectedStatus": 502,
+      "status": 502,
+      "durationMs": 262,
+      "response": {
+        "error": "AI service failed. Please try again later."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true,
+      "note": "Second server instance started with GEMINI_API_KEY=invalid-key-for-testing and PORT=4005, so the real Gemini API rejects the call."
+    }
+  ]
+}

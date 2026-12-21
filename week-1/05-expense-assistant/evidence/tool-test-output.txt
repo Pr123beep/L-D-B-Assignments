@@ -1,0 +1,29 @@
+1) Business functions vs the reference table
+PASS  total spent: 13500
+PASS  category food: 2200
+PASS  category travel: 1800
+PASS  category shopping: 5500
+PASS  category entertainment: 2200
+PASS  category utilities: 1800
+PASS  category with spaces/capitals '  Food ': 2200
+PASS  unknown category 'rent' -> found: false
+PASS  highest category: ["shopping"]
+PASS  lowest categories (tie): ["travel","utilities"]
+PASS  breakdown adds amounts (not counts): [["shopping",5500],["food",2200],["entertainment",2200],["travel",1800],["utilities",1800]]
+PASS  remaining budget: 6500
+PASS  extra INR 8,000 exceeds by: 1500
+PASS  extra INR 6,500 exactly fits: true
+PASS  starter data unchanged (read-only tools do not mutate): 10
+
+2) Tools via tool.invoke()
+  [tool executed] get_total_expenses({}) -> {"currency":"INR","totalSpent":13500,"numberOfExpenses":10}
+PASS  get_total_expenses: 13500
+  [tool executed] get_category_expenses({"category":"food"}) -> {"found":true,"currency":"INR","category":"food","totalSpent":2200,"numberOfExpenses":3}
+PASS  get_category_expenses food: 2200
+  [tool executed] get_budget_status({"proposedAmount":8000}) -> {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remainingBudget":6500,"percentOfBudgetUsed":67.5,"proposedAmount":8000,"remainingAfterProposedAmount":-1500,"proposedAmountFitsBudget":false,"exceedsBudgetBy":1500}
+PASS  get_budget_status proposedAmount 8000: 1500
+PASS  Zod rejects: category is a number: "rejected"
+PASS  Zod rejects: proposedAmount is negative: "rejected"
+PASS  Zod rejects: proposedAmount is a string: "rejected"
+
+All checks passed.
