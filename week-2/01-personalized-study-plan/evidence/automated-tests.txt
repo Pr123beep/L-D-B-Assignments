@@ -1,0 +1,32 @@
+
+> week2-study-plan-server@1.0.0 test
+> node --test --test-concurrency=1 tests/*.test.js
+
+✔ preview: goal 4 days after today -> 5 days, 7.5 h, nothing saved (290.653791ms)
+✔ preview: prompt uses database values, not client-supplied hours (57.291875ms)
+✔ preview: deadline today -> one-day plan (30.333334ms)
+✔ preview: past deadline or over 30 days -> 400 with no model call (50.740958ms)
+✔ preview: invalid id -> 400, unknown id -> 404, no model call (29.608417ms)
+✔ preview + regenerate never create StudyPlan documents (30.221292ms)
+✔ confirm: saves exactly one ai plan with the right goalId, no extra model call (42.934291ms)
+✔ confirm: the same preview twice -> 409 (bonus duplicate guard) (50.978458ms)
+✔ confirm: goal edited after preview -> 409, nothing saved (38.071708ms)
+✔ confirm: blank, oversized or malformed input -> 400 (24.81525ms)
+✔ confirm: unknown goal -> 404 (9.411875ms)
+✔ empty model answer -> 502 and no plan (14.631542ms)
+✔ provider error or cut-off answer -> 502 and no plan (19.111916ms)
+✔ database error while saving -> 500 (11.261167ms)
+✔ deadline 4 days after today gives 5 inclusive days and 7.5 hours (3.772375ms)
+✔ deadline today gives a one-day plan (0.205666ms)
+✔ uses UTC calendar days, not hours left (0.12225ms)
+✔ past deadline is rejected (0.248666ms)
+✔ 30 days is allowed, 31 is rejected (0.2075ms)
+✔ checkPlan flags extra days and an over-budget draft (0.611875ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2918.337417

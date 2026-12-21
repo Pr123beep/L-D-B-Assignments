@@ -1,0 +1,25 @@
+# Server log (npm start, GEMINI_MODEL=gemini-3.5-flash-lite). One [llm] line pair per real Gemini call.
+# Requests rejected by validation (400/404/409) produce no [llm] line: no model call was made.
+
+MongoDB connected: week2_study_plan
+StudyPilot API listening on http://localhost:8021
+[llm] invoking gemini-3.5-flash-lite (prompt 644 chars)
+[llm] ok in 1956 ms (1766 chars, 972 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 644 chars)
+[llm] ok in 2193 ms (1686 chars, 949 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 568 chars)
+[llm] ok in 1100 ms (488 chars, 544 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 644 chars)
+[llm] ok in 2106 ms (1598 chars, 939 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 644 chars)
+[llm] ok in 2369 ms (1994 chars, 1003 tokens)
+[llm] invoking gemini-3.5-flash-lite (prompt 644 chars)
+[llm] ok in 1846 ms (1534 chars, 935 tokens)
+
+# Second instance started with GEMINI_MODEL=gemini-model-that-does-not-exist (provider failure -> HTTP 502)
+MongoDB connected: week2_study_plan
+StudyPilot API listening on http://localhost:8031
+[llm] invoking gemini-model-that-does-not-exist (prompt 644 chars)
+[llm] failed after 266 ms: Error
+[llm] invoking gemini-model-that-does-not-exist (prompt 644 chars)
+[llm] failed after 475 ms: Error

@@ -1,0 +1,124 @@
+$ docker exec course-mongo mongosh week2_study_plan --quiet --eval "db.studyplans.countDocuments()"   # before preview
+2
+
+$ curl -s -X POST localhost:8021/api/plans/preview -H 'Content-Type: application/json' -d '{"goalId":"6b28c34d80b0bd769f319e26"}'   # real Gemini call
+{
+  "goalId": "6b28c34d80b0bd769f319e26",
+  "days": 5,
+  "availableHours": 7.5,
+  "goalVersion": "2026-12-21T06:15:34.675Z",
+  "previewId": "96aa1f14-386b-4875-9680-09082a2dac1a",
+  "generatedPlan": "Day 1 (2026-12-21) - Introduction to React Hooks - 90 min\n- 30 min: Learn the core concepts of useState and useEffect for managing state and side effects.\n- 50 \u2026",
+  "checks": {
+    "highestDay": 5,
+    "plannedMinutes": 450,
+    "budgetMinutes": 450,
+    "minutesPerDay": 90,
+    "warnings": []
+  }
+}
+
+$ docker exec course-mongo mongosh week2_study_plan --quiet --eval "db.studyplans.countDocuments()"   # after preview: unchanged
+2
+
+$ docker exec course-mongo mongosh week2_study_plan --quiet --eval "<goals, saved plans, indexes>"
+== studygoals
+{
+  _id: ObjectId('6b28c34d80b0bd769f319e2a'),
+  subject: 'Node.js streams',
+  deadline: ISODate('2026-12-19T00:00:00.000Z'),
+  hoursPerDay: 2,
+  proficiency: 'Intermediate',
+  topics: [
+    'Readable',
+    'Writable',
+    'Pipelines'
+  ],
+  updatedAt: ISODate('2026-12-21T06:14:36.645Z')
+}
+{
+  _id: ObjectId('6b28c34d80b0bd769f319e28'),
+  subject: 'Git basics',
+  deadline: ISODate('2026-12-21T00:00:00.000Z'),
+  hoursPerDay: 1,
+  proficiency: 'Beginner',
+  topics: [
+    'Branching',
+    'Merging'
+  ],
+  updatedAt: ISODate('2026-12-21T06:14:36.640Z')
+}
+{
+  _id: ObjectId('6b28c34d80b0bd769f319e26'),
+  subject: 'React',
+  deadline: ISODate('2026-12-25T00:00:00.000Z'),
+  hoursPerDay: 1.5,
+  proficiency: 'Beginner',
+  topics: [
+    'Hooks',
+    'Routing',
+    'Redux'
+  ],
+  updatedAt: ISODate('2026-12-21T06:15:34.675Z')
+}
+{
+  _id: ObjectId('6b28c34d80b0bd769f319e2c'),
+  subject: 'System design',
+  deadline: ISODate('2027-02-03T00:00:00.000Z'),
+  hoursPerDay: 2,
+  proficiency: 'Advanced',
+  topics: [
+    'Caching',
+    'Queues',
+    'Sharding'
+  ],
+  updatedAt: ISODate('2026-12-21T06:14:36.649Z')
+}
+== studyplans (2 documents)
+{
+  _id: ObjectId('6b28c3dd88c139dc8769bf77'),
+  goalId: ObjectId('6b28c34d80b0bd769f319e26'),
+  title: 'AI Study Plan: React',
+  source: 'ai',
+  goalVersion: ISODate('2026-12-21T06:14:36.618Z'),
+  previewId: 'd97f0e14-15fd-4af9-aa28-405f1f084896',
+  createdAt: ISODate('2026-12-21T06:14:53.672Z'),
+  goalSubject: 'React',
+  planLength: 1766,
+  planStart: 'Day 1 (2026-12-21) - Introduction to React Hooks - 90 min\n' +
+    '- 30 min: Learn the fundamentals of function components and th'
+}
+{
+  _id: ObjectId('6b28c40288c139dc8769bf78'),
+  goalId: ObjectId('6b28c34d80b0bd769f319e26'),
+  title: 'AI Study Plan: React',
+  source: 'ai',
+  goalVersion: ISODate('2026-12-21T06:14:53.760Z'),
+  previewId: '1a51a893-6af8-4ce5-bcb7-d7dc4f1a610e',
+  createdAt: ISODate('2026-12-21T06:15:30.970Z'),
+  goalSubject: 'React',
+  planLength: 1598,
+  planStart: 'Day 1 (2026-12-21) - Introduction to React Hooks - 90 min\n' +
+    '- 40 min: Learn the fundamentals of React state and effects us'
+}
+== studyplans indexes
+[
+  {
+    key: {
+      _id: 1
+    },
+    unique: false,
+    partialFilterExpression: undefined
+  },
+  {
+    key: {
+      previewId: 1
+    },
+    unique: true,
+    partialFilterExpression: {
+      previewId: {
+        '$type': 'string'
+      }
+    }
+  }
+]
