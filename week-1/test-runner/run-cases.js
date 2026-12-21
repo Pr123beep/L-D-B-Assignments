@@ -51,13 +51,15 @@ for (const [index, testCase] of cases.entries()) {
   }
   const durationMs = Date.now() - startedAt;
 
-  // Automatic checks: the HTTP status, and (optionally) that the answer
-  // mentions at least one expected keyword. Wording is judged by reading the log.
+  // Automatic checks: the HTTP status, and (optionally) that the answer mentions
+  // the expected facts (expectAll = every keyword, expectAny = at least one).
+  // Wording is judged by reading the log.
   const statusOk = status === testCase.expectedStatus;
   const responseText = typeof responseBody?.response === "string" ? responseBody.response : "";
+  const mentions = (word) => responseText.toLowerCase().includes(word.toLowerCase());
   const keywordOk =
-    !testCase.expectAny ||
-    testCase.expectAny.some((word) => responseText.toLowerCase().includes(word.toLowerCase()));
+    (!testCase.expectAny || testCase.expectAny.some(mentions)) &&
+    (!testCase.expectAll || testCase.expectAll.every(mentions));
   const passed = statusOk && keywordOk;
 
   console.log(`  -> HTTP ${status} in ${durationMs} ms | ${passed ? "PASS" : "FAIL"}`);
@@ -76,6 +78,7 @@ for (const [index, testCase] of cases.entries()) {
     },
     expectedStatus: testCase.expectedStatus,
     expectAny: testCase.expectAny,
+    expectAll: testCase.expectAll,
     status,
     durationMs,
     response: responseBody,
@@ -147,7 +150,7 @@ const markdown = [
     JSON.stringify(r.response, null, 2),
     fence,
     "",
-    `**Result:** ${r.passed ? "PASS" : "FAIL"}${r.expectAny ? ` (expected one of: ${r.expectAny.map((w) => `"${w}"`).join(", ")})` : ""}`,
+    `**Result:** ${r.passed ? "PASS" : "FAIL"}${r.expectAll ? ` (must mention all of: ${r.expectAll.map((w) => `"${w}"`).join(", ")})` : ""}${r.expectAny ? ` (must mention one of: ${r.expectAny.map((w) => `"${w}"`).join(", ")})` : ""}`,
     "",
   ]),
 ].join("\n");

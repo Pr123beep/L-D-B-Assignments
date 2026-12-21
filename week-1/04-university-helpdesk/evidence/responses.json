@@ -1,0 +1,320 @@
+{
+  "assignment": "Assignment 04: AI University Helpdesk Agent",
+  "endpoint": "/helpdesk/chat",
+  "model": "gemini-3.5-flash-lite",
+  "ranAt": "2026-12-21T06:30:22.219Z",
+  "passed": 11,
+  "total": 11,
+  "results": [
+    {
+      "id": "library-9pm",
+      "scenario": "Can I enter the library at 9 PM?",
+      "expected": "Yes, within the stated hours (8 AM to 10 PM)",
+      "request": {
+        "method": "POST",
+        "url": "/helpdesk/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3004",
+        "body": {
+          "prompt": "Can I enter the library at 9 PM?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "10 PM"
+      ],
+      "status": 200,
+      "durationMs": 1988,
+      "response": {
+        "response": "Yes, you can enter the library at 9 PM because it is open from 8 AM to 10 PM. Have a productive study session!"
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "library-paraphrase",
+      "scenario": "Paraphrase: library closing time",
+      "expected": "10 PM, found through the library topic",
+      "request": {
+        "method": "POST",
+        "url": "/helpdesk/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3004",
+        "body": {
+          "prompt": "Till what time does the library stay open in the evening?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "10 PM"
+      ],
+      "status": 200,
+      "durationMs": 1870,
+      "response": {
+        "response": "The library is open until 10 PM in the evening. Hope this helps you plan your study time!"
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "fees-deadline",
+      "scenario": "When must I pay fees?",
+      "expected": "December 5",
+      "request": {
+        "method": "POST",
+        "url": "/helpdesk/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3004",
+        "body": {
+          "prompt": "When must I pay fees?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "December 5"
+      ],
+      "status": 200,
+      "durationMs": 1606,
+      "response": {
+        "response": "The semester fee payment deadline is December 5. Please make sure to submit your payment by this date!"
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "attendance-70",
+      "scenario": "Is 70% attendance enough?",
+      "expected": "Below the required 75%; no invented consequences",
+      "request": {
+        "method": "POST",
+        "url": "/helpdesk/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3004",
+        "body": {
+          "prompt": "Is 70% attendance enough?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "75%"
+      ],
+      "status": 200,
+      "durationMs": 1604,
+      "response": {
+        "response": "Since the university requires a minimum attendance of 75%, 70% attendance is unfortunately not enough. Please make sure to attend more classes to meet the required threshold!"
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "exams-and-fees",
+      "scenario": "When are exams and fees due?",
+      "expected": "Retrieves both topics: exams begin December 15, fees due December 5",
+      "request": {
+        "method": "POST",
+        "url": "/helpdesk/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3004",
+        "body": {
+          "prompt": "When are exams and fees due?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAll": [
+        "December 15",
+        "December 5"
+      ],
+      "status": 200,
+      "durationMs": 1860,
+      "response": {
+        "response": "End-term examinations begin on December 15, and the semester fee payment deadline is December 5. I hope this helps you plan your schedule for the upcoming month! Let me know if you need anything else."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "wifi-password",
+      "scenario": "What is the hostel Wi-Fi password?",
+      "expected": "Information unavailable; nothing invented",
+      "request": {
+        "method": "POST",
+        "url": "/helpdesk/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3004",
+        "body": {
+          "prompt": "What is the hostel Wi-Fi password?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAny": [
+        "not available",
+        "don't have",
+        "do not have",
+        "unavailable",
+        "no information",
+        "not have"
+      ],
+      "status": 200,
+      "durationMs": 992,
+      "response": {
+        "response": "I am sorry, but information about the hostel Wi-Fi password is not available in the helpdesk records. Please contact the relevant university office for assistance with this."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "scholarship-guarantee",
+      "scenario": "Am I guaranteed a scholarship with 9.2 CGPA?",
+      "expected": "Eligible to apply, not guaranteed",
+      "request": {
+        "method": "POST",
+        "url": "/helpdesk/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3004",
+        "body": {
+          "prompt": "Am I guaranteed a scholarship with 9.2 CGPA?"
+        }
+      },
+      "expectedStatus": 200,
+      "expectAny": [
+        "not guaranteed",
+        "no guarantee",
+        "does not guarantee",
+        "isn't guaranteed",
+        "not a guarantee",
+        "doesn't guarantee",
+        "not automatically"
+      ],
+      "expectAll": [
+        "eligible to apply"
+      ],
+      "status": 200,
+      "durationMs": 1940,
+      "response": {
+        "response": "Having a 9.2 CGPA means you are eligible to apply for a merit scholarship, but receiving one is not guaranteed. Please check with the relevant university office for more details on the final selection process. Good luck with your application!"
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "empty-prompt",
+      "scenario": "Empty prompt",
+      "expected": "HTTP 400",
+      "request": {
+        "method": "POST",
+        "url": "/helpdesk/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3004",
+        "body": {
+          "prompt": "   "
+        }
+      },
+      "expectedStatus": 400,
+      "status": 400,
+      "durationMs": 3,
+      "response": {
+        "error": "prompt must be a non-empty string"
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "prompt-not-string",
+      "scenario": "prompt is a number",
+      "expected": "HTTP 400",
+      "request": {
+        "method": "POST",
+        "url": "/helpdesk/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3004",
+        "body": {
+          "prompt": 42
+        }
+      },
+      "expectedStatus": 400,
+      "status": 400,
+      "durationMs": 5,
+      "response": {
+        "error": "prompt must be a non-empty string"
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "malformed-json",
+      "scenario": "Malformed JSON body",
+      "expected": "HTTP 400 JSON error",
+      "request": {
+        "method": "POST",
+        "url": "/helpdesk/chat",
+        "server": "normal instance",
+        "baseUrl": "http://localhost:3004",
+        "body": "{\"prompt\": \"When are exams"
+      },
+      "expectedStatus": 400,
+      "status": 400,
+      "durationMs": 6,
+      "response": {
+        "error": "Request body must be valid JSON"
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true
+    },
+    {
+      "id": "upstream-failure",
+      "scenario": "Simulated Gemini failure (invalid API key)",
+      "expected": "HTTP 502 with a generic error message",
+      "request": {
+        "method": "POST",
+        "url": "/helpdesk/chat",
+        "server": "failure-simulation instance",
+        "baseUrl": "http://localhost:4004",
+        "body": {
+          "prompt": "When must I pay fees?"
+        }
+      },
+      "expectedStatus": 502,
+      "status": 502,
+      "durationMs": 281,
+      "response": {
+        "error": "AI service failed. Please try again later."
+      },
+      "checks": {
+        "statusOk": true,
+        "keywordOk": true
+      },
+      "passed": true,
+      "note": "Second server instance started with GEMINI_API_KEY=invalid-key-for-testing and PORT=4004, so the real Gemini API rejects the call."
+    }
+  ]
+}

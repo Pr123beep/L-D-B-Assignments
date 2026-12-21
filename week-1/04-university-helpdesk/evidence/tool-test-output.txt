@@ -1,0 +1,16 @@
+1) Plain JavaScript lookup
+PASS  existing topic 'fees'  ->  {"found":true,"topic":"fees","information":"The semester fee payment deadline is December 5."}
+PASS  extra spaces and capitals '  Library '  ->  {"found":true,"topic":"library","information":"The library is open from 8 AM to 10 PM."}
+PASS  alias 'EXAM' -> examination  ->  {"found":true,"topic":"examination","information":"End-term examinations begin on December 15."}
+PASS  unknown topic 'hostel wifi'  ->  {"found":false,"requestedTopic":"hostel wifi","message":"No information about this topic exists in the university helpdesk records.","availableTopics":["attendance","examination","fees","library","assignments","scholarship"]}
+
+2) The LangChain tool (tool.invoke)
+  [tool executed] get_university_information({"topic":"attendance"}) -> found "attendance"
+PASS  valid argument object  ->  {"found":true,"topic":"attendance","information":"Students must maintain a minimum attendance of 75%."}
+  [tool executed] get_university_information({"topic":"parking"}) -> not found
+PASS  unknown topic gives the not-found result  ->  {"found":false,"requestedTopic":"parking","message":"No information about this topic exists in the university helpdesk records.","availableTopics":["attendance","examination","fees","library","assignments","scholarship"]}
+PASS  invalid input rejected by Zod (topic is a number)  ->  Received tool input did not match expected schema
+PASS  invalid input rejected by Zod (topic missing)  ->  Received tool input did not match expected schema
+PASS  invalid input rejected by Zod (topic is blank)  ->  Received tool input did not match expected schema
+
+All tool checks passed.

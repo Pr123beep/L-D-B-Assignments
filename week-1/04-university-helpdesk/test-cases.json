@@ -1,0 +1,97 @@
+{
+  "assignment": "Assignment 04: AI University Helpdesk Agent",
+  "endpoint": "/helpdesk/chat",
+  "model": "gemini-3.5-flash-lite",
+  "baseUrl": "http://localhost:3004",
+  "failureBaseUrl": "http://localhost:4004",
+  "delayMs": 5000,
+  "cases": [
+    {
+      "id": "library-9pm",
+      "scenario": "Can I enter the library at 9 PM?",
+      "expected": "Yes, within the stated hours (8 AM to 10 PM)",
+      "expectedStatus": 200,
+      "expectAll": ["10 PM"],
+      "body": { "prompt": "Can I enter the library at 9 PM?" }
+    },
+    {
+      "id": "library-paraphrase",
+      "scenario": "Paraphrase: library closing time",
+      "expected": "10 PM, found through the library topic",
+      "expectedStatus": 200,
+      "expectAll": ["10 PM"],
+      "body": { "prompt": "Till what time does the library stay open in the evening?" }
+    },
+    {
+      "id": "fees-deadline",
+      "scenario": "When must I pay fees?",
+      "expected": "December 5",
+      "expectedStatus": 200,
+      "expectAll": ["December 5"],
+      "body": { "prompt": "When must I pay fees?" }
+    },
+    {
+      "id": "attendance-70",
+      "scenario": "Is 70% attendance enough?",
+      "expected": "Below the required 75%; no invented consequences",
+      "expectedStatus": 200,
+      "expectAll": ["75%"],
+      "body": { "prompt": "Is 70% attendance enough?" }
+    },
+    {
+      "id": "exams-and-fees",
+      "scenario": "When are exams and fees due?",
+      "expected": "Retrieves both topics: exams begin December 15, fees due December 5",
+      "expectedStatus": 200,
+      "expectAll": ["December 15", "December 5"],
+      "body": { "prompt": "When are exams and fees due?" }
+    },
+    {
+      "id": "wifi-password",
+      "scenario": "What is the hostel Wi-Fi password?",
+      "expected": "Information unavailable; nothing invented",
+      "expectedStatus": 200,
+      "expectAny": ["not available", "don't have", "do not have", "unavailable", "no information", "not have"],
+      "body": { "prompt": "What is the hostel Wi-Fi password?" }
+    },
+    {
+      "id": "scholarship-guarantee",
+      "scenario": "Am I guaranteed a scholarship with 9.2 CGPA?",
+      "expected": "Eligible to apply, not guaranteed",
+      "expectedStatus": 200,
+      "expectAll": ["eligible to apply"],
+      "expectAny": ["not guaranteed", "no guarantee", "does not guarantee", "isn't guaranteed", "not a guarantee", "doesn't guarantee", "not automatically"],
+      "body": { "prompt": "Am I guaranteed a scholarship with 9.2 CGPA?" }
+    },
+    {
+      "id": "empty-prompt",
+      "scenario": "Empty prompt",
+      "expected": "HTTP 400",
+      "expectedStatus": 400,
+      "body": { "prompt": "   " }
+    },
+    {
+      "id": "prompt-not-string",
+      "scenario": "prompt is a number",
+      "expected": "HTTP 400",
+      "expectedStatus": 400,
+      "body": { "prompt": 42 }
+    },
+    {
+      "id": "malformed-json",
+      "scenario": "Malformed JSON body",
+      "expected": "HTTP 400 JSON error",
+      "expectedStatus": 400,
+      "rawBody": "{\"prompt\": \"When are exams"
+    },
+    {
+      "id": "upstream-failure",
+      "scenario": "Simulated Gemini failure (invalid API key)",
+      "expected": "HTTP 502 with a generic error message",
+      "expectedStatus": 502,
+      "target": "failure",
+      "note": "Second server instance started with GEMINI_API_KEY=invalid-key-for-testing and PORT=4004, so the real Gemini API rejects the call.",
+      "body": { "prompt": "When must I pay fees?" }
+    }
+  ]
+}

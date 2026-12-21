@@ -1,0 +1,52 @@
+# Terminal output of the two server instances during the test run
+
+## node src/server.js  (normal instance, port 3004)
+University helpdesk API listening on http://localhost:3004 (model: gemini-3.5-flash-lite)
+
+[helpdesk] question: "Can I enter the library at 9 PM?"
+  [tool executed] get_university_information({"topic":"library"}) -> found "library"
+  -> model requested tool: get_university_information({"topic":"library"})
+  <- tool result (get_university_information): {"found":true,"topic":"library","information":"The library is open from 8 AM to 10 PM."}
+[helpdesk] answered using 1 tool call(s)
+
+[helpdesk] question: "Till what time does the library stay open in the evening?"
+  [tool executed] get_university_information({"topic":"library"}) -> found "library"
+  -> model requested tool: get_university_information({"topic":"library"})
+  <- tool result (get_university_information): {"found":true,"topic":"library","information":"The library is open from 8 AM to 10 PM."}
+[helpdesk] answered using 1 tool call(s)
+
+[helpdesk] question: "When must I pay fees?"
+  [tool executed] get_university_information({"topic":"fees"}) -> found "fees"
+  -> model requested tool: get_university_information({"topic":"fees"})
+  <- tool result (get_university_information): {"found":true,"topic":"fees","information":"The semester fee payment deadline is December 5."}
+[helpdesk] answered using 1 tool call(s)
+
+[helpdesk] question: "Is 70% attendance enough?"
+  [tool executed] get_university_information({"topic":"attendance"}) -> found "attendance"
+  -> model requested tool: get_university_information({"topic":"attendance"})
+  <- tool result (get_university_information): {"found":true,"topic":"attendance","information":"Students must maintain a minimum attendance of 75%."}
+[helpdesk] answered using 1 tool call(s)
+
+[helpdesk] question: "When are exams and fees due?"
+  [tool executed] get_university_information({"topic":"examination"}) -> found "examination"
+  [tool executed] get_university_information({"topic":"fees"}) -> found "fees"
+  -> model requested tool: get_university_information({"topic":"examination"})
+  -> model requested tool: get_university_information({"topic":"fees"})
+  <- tool result (get_university_information): {"found":true,"topic":"examination","information":"End-term examinations begin on December 15."}
+  <- tool result (get_university_information): {"found":true,"topic":"fees","information":"The semester fee payment deadline is December 5."}
+[helpdesk] answered using 2 tool call(s)
+
+[helpdesk] question: "What is the hostel Wi-Fi password?"
+[helpdesk] answered using 0 tool call(s)
+
+[helpdesk] question: "Am I guaranteed a scholarship with 9.2 CGPA?"
+  [tool executed] get_university_information({"topic":"scholarship"}) -> found "scholarship"
+  -> model requested tool: get_university_information({"topic":"scholarship"})
+  <- tool result (get_university_information): {"found":true,"topic":"scholarship","information":"Students with a CGPA above 9 are eligible to apply for a merit scholarship."}
+[helpdesk] answered using 1 tool call(s)
+
+## GEMINI_API_KEY=invalid-key-for-testing PORT=4004 node src/server.js  (failure-simulation instance)
+University helpdesk API listening on http://localhost:4004 (model: gemini-3.5-flash-lite)
+
+[helpdesk] question: "When must I pay fees?"
+[helpdesk] agent failed: API key not valid. Please pass a valid API key.
