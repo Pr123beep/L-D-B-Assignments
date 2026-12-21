@@ -1,0 +1,89 @@
+Tutor API listening on http://localhost:4311
+Memory is a Map in this process's RAM: it is lost when the server stops.
+[model input] stage=stateless conversationId=stateless-demo history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. Please remember that."   <- current prompt
+[model input] stage=stateless conversationId=stateless-demo history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "Which programming language did I say I prefer? Answer in one sentence."   <- current prompt
+[model input] stage=array conversationId=chat-a history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript."   <- current prompt
+[model input] stage=array conversationId=chat-b history=2
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript."
+  3. assistant "Hello! I'm happy to be your coding tutor. Since you've chosen JavaScript, we will use that..."
+  4. user      "My preferred language is Python."   <- current prompt
+[model input] stage=array conversationId=chat-a history=4
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript."
+  3. assistant "Hello! I'm happy to be your coding tutor. Since you've chosen JavaScript, we will use that..."
+  4. user      "My preferred language is Python."
+  5. assistant "No problem! I can switch to Python for you. In Python, creating a variable is even simpler..."
+  6. user      "Which programming language did I say I prefer? Answer in one sentence."   <- current prompt
+[model input] stage=array conversationId=chat-a history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "Which programming language did I say I prefer? Answer in one sentence."   <- current prompt
+[model input] stage=map conversationId=chat-a history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."   <- current prompt
+[model input] stage=map conversationId=chat-b history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is Python. I am a beginner learning loops."   <- current prompt
+[model input] stage=map conversationId=chat-a history=2
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure is like a backpack that a function carries. Even after the outer function has fi..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."   <- current prompt
+[model input] stage=map conversationId=chat-b history=2
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is Python. I am a beginner learning loops."
+  3. assistant "Welcome! It’s great to have you here. A **loop** allows you to repeat a block of code mult..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."   <- current prompt
+[model input] stage=map conversationId=chat-a history=4
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure is like a backpack that a function carries. Even after the outer function has fi..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."
+  5. assistant "You stated that your preferred language is JavaScript."
+  6. user      "Please simplify the previous example even more."   <- current prompt
+[model input] stage=map conversationId=chat-a history=6
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure is like a backpack that a function carries. Even after the outer function has fi..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."
+  5. assistant "You stated that your preferred language is JavaScript."
+  6. user      "Please simplify the previous example even more."
+  7. assistant "Think of a closure as a function that "remembers" data. Here, the inner function remembers..."
+  8. user      "Give me one short practice exercise about closures."   <- current prompt
+[provider error] stage=map conversationId=chat-a: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/model-that-does-not-exist:generateContent: [404 Not Foun
+[model input] stage=map conversationId=chat-a history=6
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure is like a backpack that a function carries. Even after the outer function has fi..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."
+  5. assistant "You stated that your preferred language is JavaScript."
+  6. user      "Please simplify the previous example even more."
+  7. assistant "Think of a closure as a function that "remembers" data. Here, the inner function remembers..."
+  8. user      "Give me one short practice exercise about closures."   <- current prompt
+[model input] stage=map conversationId=chat-a history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "Which programming language did I say I prefer? Answer in one sentence."   <- current prompt
+[model input] stage=map conversationId=chat-b history=4
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is Python. I am a beginner learning loops."
+  3. assistant "Welcome! It’s great to have you here. A **loop** allows you to repeat a block of code mult..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."
+  5. assistant "You stated that your preferred programming language is Python."
+  6. user      "Remind me: which language do I prefer, and what topic am I learning?"   <- current prompt
+
+========== server process stopped and started again (RAM cleared) ==========
+
+Tutor API listening on http://localhost:4311
+Memory is a Map in this process's RAM: it is lost when the server stops.
+[model input] stage=map conversationId=chat-b history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "Which programming language did I say I prefer? Answer in one sentence."   <- current prompt
+
+========== server process stopped and started again (RAM cleared) ==========
+

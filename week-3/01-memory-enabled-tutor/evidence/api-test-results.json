@@ -1,0 +1,738 @@
+{
+  "title": "Assignment 01: Memory-Enabled Coding Tutor (live API tests)",
+  "finishedAt": "2026-12-21T06:11:38.398Z",
+  "model": "gemini-3.1-flash-lite",
+  "passed": 24,
+  "total": 24,
+  "results": [
+    {
+      "id": "S1",
+      "group": "Stage 1: stateless",
+      "title": "Tell the stateless tutor my preferred language",
+      "method": "POST",
+      "path": "/api/stages/stateless/chat",
+      "headers": {},
+      "ms": 888,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 0 previous messages",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=stateless conversationId=stateless-demo history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. Please remember that.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "stateless-demo",
+        "prompt": "My preferred language is JavaScript. Please remember that."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "stateless-demo",
+        "response": "Got it! I will remember that you prefer JavaScript. I'm ready to help you learn, so feel free to ask your first question whenever you're ready!"
+      }
+    },
+    {
+      "id": "S2",
+      "group": "Stage 1: stateless",
+      "title": "Follow-up fails: the model never saw the earlier message",
+      "method": "POST",
+      "path": "/api/stages/stateless/chat",
+      "headers": {},
+      "ms": 7747,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 0 previous messages",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=stateless conversationId=stateless-demo history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "stateless-demo",
+        "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "stateless-demo",
+        "response": "I am sorry, but you haven't mentioned a preferred programming language in our conversation yet."
+      }
+    },
+    {
+      "id": "A1",
+      "group": "Stage 2: shared array",
+      "title": "Chat A states JavaScript",
+      "method": "POST",
+      "path": "/api/stages/array/chat",
+      "headers": {},
+      "ms": 1034,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 0 previous messages",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=array conversationId=chat-a history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-a",
+        "prompt": "My preferred language is JavaScript."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-a",
+        "response": "Hello! I'm happy to be your coding tutor. Since you've chosen JavaScript, we will use that for all our examples.\n\nTo start, think of **variables** as labeled boxes where you store information. In JavaScript, you can use the `let` keyword to create one. You give the box a name, then use the equals sign to put a value inside it.\n\nHere is a quick example:\n\n```javascript\nlet score = 10;\n```\n\nIn this code, we created a box named `score` and put the number `10` inside it. Now, whenever you need that number, you can just call it by its name! \n\nDo you have any questions about how this works, or would you like to try a challenge?"
+      }
+    },
+    {
+      "id": "A2",
+      "group": "Stage 2: shared array",
+      "title": "Chat B states Python but already receives chat A's messages",
+      "method": "POST",
+      "path": "/api/stages/array/chat",
+      "headers": {},
+      "ms": 1548,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 2 previous messages",
+          "ok": true
+        },
+        {
+          "label": "chat B's model input contains chat A's message (leak)",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=array conversationId=chat-b history=2\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript.\"\n  3. assistant \"Hello! I'm happy to be your coding tutor. Since you've chosen JavaScript, we will use that...\"\n  4. user      \"My preferred language is Python.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-b",
+        "prompt": "My preferred language is Python."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-b",
+        "response": "No problem! I can switch to Python for you. \n\nIn Python, creating a variable is even simpler because you don't need a special keyword like `let`. You just type the name you want, an equals sign, and the value. Python is smart enough to figure out what it is automatically!\n\nHere is the same example in Python:\n\n```python\nscore = 10\n```\n\nJust like in the JavaScript example we talked about earlier, this creates a label called `score` and puts the number `10` inside it. \n\nDoes this change make sense, or would you like to see how we can change the value inside that \"box\" later on?"
+      }
+    },
+    {
+      "id": "A3",
+      "group": "Stage 2: shared array",
+      "title": "Chat A asks its language and receives chat B's history too",
+      "method": "POST",
+      "path": "/api/stages/array/chat",
+      "headers": {},
+      "ms": 670,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 4 previous messages",
+          "ok": true
+        },
+        {
+          "label": "chat A's model input contains chat B's message (leak)",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=array conversationId=chat-a history=4\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript.\"\n  3. assistant \"Hello! I'm happy to be your coding tutor. Since you've chosen JavaScript, we will use that...\"\n  4. user      \"My preferred language is Python.\"\n  5. assistant \"No problem! I can switch to Python for you. In Python, creating a variable is even simpler...\"\n  6. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-a",
+        "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-a",
+        "response": "You most recently told me that your preferred language is Python."
+      }
+    },
+    {
+      "id": "A4",
+      "group": "Stage 2: shared array",
+      "title": "Clearing chat B with the array version",
+      "method": "DELETE",
+      "path": "/api/stages/array/conversations/chat-b",
+      "headers": {},
+      "ms": 2,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 204",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "requestBody": null,
+      "status": 204,
+      "responseBody": null
+    },
+    {
+      "id": "A5",
+      "group": "Stage 2: shared array",
+      "title": "Chat A lost its history too, although only chat B was cleared",
+      "method": "POST",
+      "path": "/api/stages/array/chat",
+      "headers": {},
+      "ms": 816,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 0 previous messages",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=array conversationId=chat-a history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-a",
+        "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-a",
+        "response": "I am sorry, but you have not mentioned a preferred programming language in our conversation yet."
+      }
+    },
+    {
+      "id": "M1",
+      "group": "Stage 3: Map (final)",
+      "title": "Chat A: beginner, JavaScript, asks about closures",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 1178,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 0 previous messages",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=map conversationId=chat-a history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-a",
+        "prompt": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a small example."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-a",
+        "response": "A closure is like a backpack that a function carries. Even after the outer function has finished running, the inner function \"remembers\" the variables from its original environment.\n\nThink of it as a function that saves the state of its surroundings.\n\nHere is a simple example:\n\n```javascript\nfunction createGreeting(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst greetJohn = createGreeting(\"John\");\ngreetJohn(); // Output: Hello, John\n```\n\nIn this code, `greetJohn` is a closure. It remembers the `name` variable (\"John\") even after `createGreeting` has finished executing. It keeps that data tucked away inside its \"backpack\" to use later!"
+      }
+    },
+    {
+      "id": "M2",
+      "group": "Stage 3: Map (final)",
+      "title": "Chat B: Python, starts with an empty history",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 1322,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 0 previous messages",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=map conversationId=chat-b history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is Python. I am a beginner learning loops.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-b",
+        "prompt": "My preferred language is Python. I am a beginner learning loops."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-b",
+        "response": "Welcome! It’s great to have you here. \n\nA **loop** allows you to repeat a block of code multiple times without writing it over and over. In Python, the most common type is the `for` loop, which is perfect when you want to repeat an action for every item in a list.\n\nThink of it like a set of instructions for a robot: \"For each item in this list, do this task.\"\n\nHere is a simple example that prints a greeting three times:\n\n```python\nfor i in range(3):\n    print(\"Hello!\")\n```\n\nThe `range(3)` tells Python to run the loop three times. Does this make sense, or would you like to see how it works with a list?"
+      }
+    },
+    {
+      "id": "M3",
+      "group": "Stage 3: Map (final)",
+      "title": "Chat A recalls JavaScript",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 1579,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 2 previous messages",
+          "ok": true
+        },
+        {
+          "label": "reply mentions \"JavaScript\"",
+          "ok": true
+        },
+        {
+          "label": "reply does not mention \"Python\"",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=map conversationId=chat-a history=2\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure is like a backpack that a function carries. Even after the outer function has fi...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-a",
+        "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-a",
+        "response": "You stated that your preferred language is JavaScript."
+      }
+    },
+    {
+      "id": "M4",
+      "group": "Stage 3: Map (final)",
+      "title": "Chat B recalls Python, not chat A's information",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 880,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 2 previous messages",
+          "ok": true
+        },
+        {
+          "label": "reply mentions \"Python\"",
+          "ok": true
+        },
+        {
+          "label": "reply does not mention \"JavaScript\"",
+          "ok": true
+        },
+        {
+          "label": "chat B's model input has no chat A message",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=map conversationId=chat-b history=2\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is Python. I am a beginner learning loops.\"\n  3. assistant \"Welcome! It’s great to have you here. A **loop** allows you to repeat a block of code mult...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-b",
+        "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-b",
+        "response": "You stated that your preferred programming language is Python."
+      }
+    },
+    {
+      "id": "M5",
+      "group": "Stage 3: Map (final)",
+      "title": "Simplify the previous example (uses the previous assistant message)",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 1024,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 4 previous messages",
+          "ok": true
+        },
+        {
+          "label": "reply mentions \"closure\"",
+          "ok": true
+        },
+        {
+          "label": "previous assistant replies are in the model input",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=map conversationId=chat-a history=4\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure is like a backpack that a function carries. Even after the outer function has fi...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"\n  5. assistant \"You stated that your preferred language is JavaScript.\"\n  6. user      \"Please simplify the previous example even more.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-a",
+        "prompt": "Please simplify the previous example even more."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-a",
+        "response": "Think of a closure as a function that \"remembers\" data. Here, the inner function remembers the number assigned to `outer`:\n\n```javascript\nfunction outer(x) {\n  return function inner() {\n    console.log(x);\n  };\n}\n\nconst rememberFive = outer(5);\nrememberFive(); // Output: 5\n```\n\nEven though `outer` finished running, `rememberFive` still holds onto the value `5` inside its \"backpack.\" It keeps that specific piece of information alive for whenever you need to use it later."
+      }
+    },
+    {
+      "id": "M6",
+      "group": "Stage 3: Map (final)",
+      "title": "Model failure returns 502",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {
+        "X-Simulate-Provider-Failure": "true"
+      },
+      "ms": 182,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 502",
+          "ok": true
+        },
+        {
+          "label": "model received 6 previous messages",
+          "ok": true
+        },
+        {
+          "label": "server logged the provider error",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=map conversationId=chat-a history=6\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure is like a backpack that a function carries. Even after the outer function has fi...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"\n  5. assistant \"You stated that your preferred language is JavaScript.\"\n  6. user      \"Please simplify the previous example even more.\"\n  7. assistant \"Think of a closure as a function that \"remembers\" data. Here, the inner function remembers...\"\n  8. user      \"Give me one short practice exercise about closures.\"   <- current prompt\n[provider error] stage=map conversationId=chat-a: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/model-that-does-not-exist:generateContent: [404 Not Foun",
+      "requestBody": {
+        "conversationId": "chat-a",
+        "prompt": "Give me one short practice exercise about closures."
+      },
+      "status": 502,
+      "responseBody": {
+        "error": "The AI tutor could not generate a response. Please try again."
+      }
+    },
+    {
+      "id": "M7",
+      "group": "Stage 3: Map (final)",
+      "title": "After the failure chat A still has exactly 6 messages",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 1208,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 6 previous messages",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=map conversationId=chat-a history=6\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure is like a backpack that a function carries. Even after the outer function has fi...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"\n  5. assistant \"You stated that your preferred language is JavaScript.\"\n  6. user      \"Please simplify the previous example even more.\"\n  7. assistant \"Think of a closure as a function that \"remembers\" data. Here, the inner function remembers...\"\n  8. user      \"Give me one short practice exercise about closures.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-a",
+        "prompt": "Give me one short practice exercise about closures."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-a",
+        "response": "Here is a quick challenge to test your understanding:\n\nCreate a function called `createMultiplier(multiplier)` that returns a new function. This new function should take a number as an argument and return the result of multiplying it by the `multiplier` you provided earlier.\n\nFor example, if you do `const double = createMultiplier(2);`, then `double(5)` should return `10`. \n\nGive it a try! If you get stuck, let me know."
+      }
+    },
+    {
+      "id": "M8",
+      "group": "Stage 3: Map (final)",
+      "title": "Clear chat A",
+      "method": "DELETE",
+      "path": "/api/tutor/conversations/chat-a",
+      "headers": {},
+      "ms": 3,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 204",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "requestBody": null,
+      "status": 204,
+      "responseBody": null
+    },
+    {
+      "id": "M9",
+      "group": "Stage 3: Map (final)",
+      "title": "Chat A after clearing starts with an empty history",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 689,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 0 previous messages",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=map conversationId=chat-a history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-a",
+        "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-a",
+        "response": "You have not told me which programming language you prefer yet."
+      }
+    },
+    {
+      "id": "M10",
+      "group": "Stage 3: Map (final)",
+      "title": "Chat B is unaffected by clearing chat A",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 710,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 4 previous messages",
+          "ok": true
+        },
+        {
+          "label": "reply mentions \"Python\"",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=map conversationId=chat-b history=4\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is Python. I am a beginner learning loops.\"\n  3. assistant \"Welcome! It’s great to have you here. A **loop** allows you to repeat a block of code mult...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"\n  5. assistant \"You stated that your preferred programming language is Python.\"\n  6. user      \"Remind me: which language do I prefer, and what topic am I learning?\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-b",
+        "prompt": "Remind me: which language do I prefer, and what topic am I learning?"
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-b",
+        "response": "You told me that you prefer Python and you are currently learning about loops."
+      }
+    },
+    {
+      "id": "V1",
+      "group": "Validation",
+      "title": "Missing conversationId",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 3,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 400",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "requestBody": {
+        "prompt": "Explain closures."
+      },
+      "status": 400,
+      "responseBody": {
+        "error": "conversationId is required."
+      }
+    },
+    {
+      "id": "V2",
+      "group": "Validation",
+      "title": "Empty prompt (only spaces)",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 4,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 400",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "requestBody": {
+        "conversationId": "chat-a",
+        "prompt": "   "
+      },
+      "status": 400,
+      "responseBody": {
+        "error": "prompt must be a non-empty string."
+      }
+    },
+    {
+      "id": "V3",
+      "group": "Validation",
+      "title": "conversationId with spaces and symbols",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 5,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 400",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "requestBody": {
+        "conversationId": "chat a!",
+        "prompt": "Hello"
+      },
+      "status": 400,
+      "responseBody": {
+        "error": "conversationId must be 1-100 letters, digits, hyphens or underscores."
+      }
+    },
+    {
+      "id": "V4",
+      "group": "Validation",
+      "title": "conversationId longer than 100 characters",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 4,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 400",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "requestBody": {
+        "conversationId": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "prompt": "Hello"
+      },
+      "status": 400,
+      "responseBody": {
+        "error": "conversationId must be 1-100 letters, digits, hyphens or underscores."
+      }
+    },
+    {
+      "id": "V5",
+      "group": "Validation",
+      "title": "Malformed JSON body",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 6,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 400",
+          "ok": true
+        },
+        {
+          "label": "model was not called",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "requestBody": "{\"conversationId\": \"chat-a\", \"prompt\": ",
+      "status": 400,
+      "responseBody": {
+        "error": "Request body must be valid JSON."
+      }
+    },
+    {
+      "id": "V6",
+      "group": "Validation",
+      "title": "DELETE with an invalid conversationId",
+      "method": "DELETE",
+      "path": "/api/tutor/conversations/bad%20id!",
+      "headers": {},
+      "ms": 4,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 400",
+          "ok": true
+        }
+      ],
+      "trace": "",
+      "requestBody": null,
+      "status": 400,
+      "responseBody": {
+        "error": "conversationId must be 1-100 letters, digits, hyphens or underscores."
+      }
+    },
+    {
+      "id": "R1",
+      "group": "Restart",
+      "title": "After a server restart chat B's Map history is gone",
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "headers": {},
+      "ms": 748,
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP 200",
+          "ok": true
+        },
+        {
+          "label": "model received 0 previous messages",
+          "ok": true
+        }
+      ],
+      "trace": "[model input] stage=map conversationId=chat-b history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt",
+      "requestBody": {
+        "conversationId": "chat-b",
+        "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+      },
+      "status": 200,
+      "responseBody": {
+        "conversationId": "chat-b",
+        "response": "You haven't mentioned a preferred programming language in our conversation yet!"
+      }
+    }
+  ],
+  "serverLog": "Tutor API listening on http://localhost:4311\nMemory is a Map in this process's RAM: it is lost when the server stops.\n[model input] stage=stateless conversationId=stateless-demo history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. Please remember that.\"   <- current prompt\n[model input] stage=stateless conversationId=stateless-demo history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt\n[model input] stage=array conversationId=chat-a history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript.\"   <- current prompt\n[model input] stage=array conversationId=chat-b history=2\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript.\"\n  3. assistant \"Hello! I'm happy to be your coding tutor. Since you've chosen JavaScript, we will use that...\"\n  4. user      \"My preferred language is Python.\"   <- current prompt\n[model input] stage=array conversationId=chat-a history=4\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript.\"\n  3. assistant \"Hello! I'm happy to be your coding tutor. Since you've chosen JavaScript, we will use that...\"\n  4. user      \"My preferred language is Python.\"\n  5. assistant \"No problem! I can switch to Python for you. In Python, creating a variable is even simpler...\"\n  6. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt\n[model input] stage=array conversationId=chat-a history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt\n[model input] stage=map conversationId=chat-a history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"   <- current prompt\n[model input] stage=map conversationId=chat-b history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is Python. I am a beginner learning loops.\"   <- current prompt\n[model input] stage=map conversationId=chat-a history=2\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure is like a backpack that a function carries. Even after the outer function has fi...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt\n[model input] stage=map conversationId=chat-b history=2\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is Python. I am a beginner learning loops.\"\n  3. assistant \"Welcome! It’s great to have you here. A **loop** allows you to repeat a block of code mult...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt\n[model input] stage=map conversationId=chat-a history=4\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure is like a backpack that a function carries. Even after the outer function has fi...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"\n  5. assistant \"You stated that your preferred language is JavaScript.\"\n  6. user      \"Please simplify the previous example even more.\"   <- current prompt\n[model input] stage=map conversationId=chat-a history=6\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure is like a backpack that a function carries. Even after the outer function has fi...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"\n  5. assistant \"You stated that your preferred language is JavaScript.\"\n  6. user      \"Please simplify the previous example even more.\"\n  7. assistant \"Think of a closure as a function that \"remembers\" data. Here, the inner function remembers...\"\n  8. user      \"Give me one short practice exercise about closures.\"   <- current prompt\n[provider error] stage=map conversationId=chat-a: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/model-that-does-not-exist:generateContent: [404 Not Foun\n[model input] stage=map conversationId=chat-a history=6\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is JavaScript. I am a beginner learning closures. Explain closures w...\"\n  3. assistant \"A closure is like a backpack that a function carries. Even after the outer function has fi...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"\n  5. assistant \"You stated that your preferred language is JavaScript.\"\n  6. user      \"Please simplify the previous example even more.\"\n  7. assistant \"Think of a closure as a function that \"remembers\" data. Here, the inner function remembers...\"\n  8. user      \"Give me one short practice exercise about closures.\"   <- current prompt\n[model input] stage=map conversationId=chat-a history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt\n[model input] stage=map conversationId=chat-b history=4\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"My preferred language is Python. I am a beginner learning loops.\"\n  3. assistant \"Welcome! It’s great to have you here. A **loop** allows you to repeat a block of code mult...\"\n  4. user      \"Which programming language did I say I prefer? Answer in one sentence.\"\n  5. assistant \"You stated that your preferred programming language is Python.\"\n  6. user      \"Remind me: which language do I prefer, and what topic am I learning?\"   <- current prompt\n\n========== server process stopped and started again (RAM cleared) ==========\n\nTutor API listening on http://localhost:4311\nMemory is a Map in this process's RAM: it is lost when the server stops.\n[model input] stage=map conversationId=chat-b history=0\n  1. system    \"You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ...\"\n  2. user      \"Which programming language did I say I prefer? Answer in one sentence.\"   <- current prompt\n\n========== server process stopped and started again (RAM cleared) ==========\n\n"
+}

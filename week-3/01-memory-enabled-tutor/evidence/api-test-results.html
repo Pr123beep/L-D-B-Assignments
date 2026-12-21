@@ -1,0 +1,321 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Assignment 01: Memory-Enabled Coding Tutor (live API tests)</title><style>
+body{font-family:system-ui,-apple-system,sans-serif;background:#f4f5f7;margin:0;padding:24px;color:#1f2933}
+h1{font-size:20px;margin:0 0 4px} .sub{color:#52606d;font-size:13px;margin-bottom:18px}
+section{background:#fff;border:1px solid #d9dee5;border-radius:10px;padding:16px;margin-bottom:22px;width:1180px}
+h2{font-size:16px;margin:0 0 12px;color:#334e68}
+.card{border:1px solid #e1e5ea;border-radius:8px;margin-bottom:12px;overflow:hidden}
+.head{display:flex;gap:10px;align-items:center;background:#f8f9fb;padding:8px 12px;border-bottom:1px solid #e1e5ea;font-size:13px}
+.method{font-weight:700;color:#fff;border-radius:4px;padding:2px 7px;font-size:12px}
+.POST{background:#e67e22}.DELETE{background:#c0392b}.GET{background:#27ae60}
+.path{font-family:ui-monospace,monospace}.title{margin-left:auto;color:#52606d}
+.verdict{font-weight:700;border-radius:4px;padding:2px 7px;font-size:12px}.PASS{background:#d4f5dd;color:#18753a}.FAIL{background:#fde2e2;color:#b42318}
+.cols{display:grid;grid-template-columns:1fr 1fr 1.25fr}
+.col{padding:8px 12px;border-right:1px solid #eef0f3;min-width:0}.col:last-child{border-right:none}
+.label{font-size:11px;text-transform:uppercase;color:#7b8794;font-weight:700;margin-bottom:4px}
+pre{margin:0;font-size:11.5px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,monospace}
+.status{font-weight:700;font-size:12px}.ok{color:#18753a}.warn{color:#b7791f}.bad{color:#b42318}
+.checks{font-size:12px;padding:6px 12px;background:#fbfcfd;border-top:1px solid #eef0f3}
+</style></head><body><h1>Assignment 01: Memory-Enabled Coding Tutor (live API tests)</h1>
+<div class="sub">24/24 cases passed · model gemini-3.1-flash-lite · generated 2026-12-21T06:11:38.398Z · synthetic data, no credentials</div><section data-group="stage-1-stateless"><h2>Stage 1: stateless</h2><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/stages/stateless/chat</span>
+<span class="title">S1 · Tell the stateless tutor my preferred language</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "stateless-demo",
+  "prompt": "My preferred language is JavaScript. Please remember that."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 888 ms</div><pre>{
+  "conversationId": "stateless-demo",
+  "response": "Got it! I will remember that you prefer JavaScript. I'm ready to help you learn, so feel free to ask your first question whenever you're ready!"
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=stateless conversationId=stateless-demo history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. Please remember that."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 0 previous messages</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/stages/stateless/chat</span>
+<span class="title">S2 · Follow-up fails: the model never saw the earlier message</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "stateless-demo",
+  "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 7747 ms</div><pre>{
+  "conversationId": "stateless-demo",
+  "response": "I am sorry, but you haven't mentioned a preferred programming language in our conversation yet."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=stateless conversationId=stateless-demo history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "Which programming language did I say I prefer? Answer in one sentence."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 0 previous messages</div></div></section><section data-group="stage-2-shared-array"><h2>Stage 2: shared array</h2><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/stages/array/chat</span>
+<span class="title">A1 · Chat A states JavaScript</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-a",
+  "prompt": "My preferred language is JavaScript."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 1034 ms</div><pre>{
+  "conversationId": "chat-a",
+  "response": "Hello! I'm happy to be your coding tutor. Since you've chosen JavaScript, we will use that for all our examples.\n\nTo start, think of **variables** as labeled boxes where you store information. In JavaScript, you can use the `let` keyword to create one. You give the box a name, then use the equals sign to put a value inside it.\n\nHere is a quick example:\n\n```javascript\nlet score = 10;\n```\n\nIn this code, we created a box named `score` and put the number `10` inside it. Now, whenever you need that number, you can just call it by its name! \n\nDo you have any questions about how this works, or would you like to try a challenge?"
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=array conversationId=chat-a history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 0 previous messages</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/stages/array/chat</span>
+<span class="title">A2 · Chat B states Python but already receives chat A's messages</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-b",
+  "prompt": "My preferred language is Python."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 1548 ms</div><pre>{
+  "conversationId": "chat-b",
+  "response": "No problem! I can switch to Python for you. \n\nIn Python, creating a variable is even simpler because you don't need a special keyword like `let`. You just type the name you want, an equals sign, and the value. Python is smart enough to figure out what it is automatically!\n\nHere is the same example in Python:\n\n```python\nscore = 10\n```\n\nJust like in the JavaScript example we talked about earlier, this creates a label called `score` and puts the number `10` inside it. \n\nDoes this change make sense, or would you like to see how we can change the value inside that \"box\" later on?"
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=array conversationId=chat-b history=2
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript."
+  3. assistant "Hello! I'm happy to be your coding tutor. Since you've chosen JavaScript, we will use that..."
+  4. user      "My preferred language is Python."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 2 previous messages &nbsp; ✅ chat B's model input contains chat A's message (leak)</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/stages/array/chat</span>
+<span class="title">A3 · Chat A asks its language and receives chat B's history too</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-a",
+  "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 670 ms</div><pre>{
+  "conversationId": "chat-a",
+  "response": "You most recently told me that your preferred language is Python."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=array conversationId=chat-a history=4
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript."
+  3. assistant "Hello! I'm happy to be your coding tutor. Since you've chosen JavaScript, we will use that..."
+  4. user      "My preferred language is Python."
+  5. assistant "No problem! I can switch to Python for you. In Python, creating a variable is even simpler..."
+  6. user      "Which programming language did I say I prefer? Answer in one sentence."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 4 previous messages &nbsp; ✅ chat A's model input contains chat B's message (leak)</div></div><div class="card"><div class="head"><span class="method DELETE">DELETE</span><span class="path">/api/stages/array/conversations/chat-b</span>
+<span class="title">A4 · Clearing chat B with the array version</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>(no body)</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">204</span> · 2 ms</div><pre>(empty body)</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 204</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/stages/array/chat</span>
+<span class="title">A5 · Chat A lost its history too, although only chat B was cleared</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-a",
+  "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 816 ms</div><pre>{
+  "conversationId": "chat-a",
+  "response": "I am sorry, but you have not mentioned a preferred programming language in our conversation yet."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=array conversationId=chat-a history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "Which programming language did I say I prefer? Answer in one sentence."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 0 previous messages</div></div></section><section data-group="stage-3-map-final"><h2>Stage 3: Map (final)</h2><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">M1 · Chat A: beginner, JavaScript, asks about closures</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-a",
+  "prompt": "My preferred language is JavaScript. I am a beginner learning closures. Explain closures with a small example."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 1178 ms</div><pre>{
+  "conversationId": "chat-a",
+  "response": "A closure is like a backpack that a function carries. Even after the outer function has finished running, the inner function \"remembers\" the variables from its original environment.\n\nThink of it as a function that saves the state of its surroundings.\n\nHere is a simple example:\n\n```javascript\nfunction createGreeting(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst greetJohn = createGreeting(\"John\");\ngreetJohn(); // Output: Hello, John\n```\n\nIn this code, `greetJohn` is a closure. It remembers the `name` variable (\"John\") even after `createGreeting` has finished executing. It keeps that data tucked away inside its \"backpack\" to use later!"
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=map conversationId=chat-a history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 0 previous messages</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">M2 · Chat B: Python, starts with an empty history</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-b",
+  "prompt": "My preferred language is Python. I am a beginner learning loops."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 1322 ms</div><pre>{
+  "conversationId": "chat-b",
+  "response": "Welcome! It’s great to have you here. \n\nA **loop** allows you to repeat a block of code multiple times without writing it over and over. In Python, the most common type is the `for` loop, which is perfect when you want to repeat an action for every item in a list.\n\nThink of it like a set of instructions for a robot: \"For each item in this list, do this task.\"\n\nHere is a simple example that prints a greeting three times:\n\n```python\nfor i in range(3):\n    print(\"Hello!\")\n```\n\nThe `range(3)` tells Python to run the loop three times. Does this make sense, or would you like to see how it works with a list?"
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=map conversationId=chat-b history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is Python. I am a beginner learning loops."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 0 previous messages</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">M3 · Chat A recalls JavaScript</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-a",
+  "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 1579 ms</div><pre>{
+  "conversationId": "chat-a",
+  "response": "You stated that your preferred language is JavaScript."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=map conversationId=chat-a history=2
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure is like a backpack that a function carries. Even after the outer function has fi..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 2 previous messages &nbsp; ✅ reply mentions "JavaScript" &nbsp; ✅ reply does not mention "Python"</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">M4 · Chat B recalls Python, not chat A's information</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-b",
+  "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 880 ms</div><pre>{
+  "conversationId": "chat-b",
+  "response": "You stated that your preferred programming language is Python."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=map conversationId=chat-b history=2
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is Python. I am a beginner learning loops."
+  3. assistant "Welcome! It’s great to have you here. A **loop** allows you to repeat a block of code mult..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 2 previous messages &nbsp; ✅ reply mentions "Python" &nbsp; ✅ reply does not mention "JavaScript" &nbsp; ✅ chat B's model input has no chat A message</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">M5 · Simplify the previous example (uses the previous assistant message)</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-a",
+  "prompt": "Please simplify the previous example even more."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 1024 ms</div><pre>{
+  "conversationId": "chat-a",
+  "response": "Think of a closure as a function that \"remembers\" data. Here, the inner function remembers the number assigned to `outer`:\n\n```javascript\nfunction outer(x) {\n  return function inner() {\n    console.log(x);\n  };\n}\n\nconst rememberFive = outer(5);\nrememberFive(); // Output: 5\n```\n\nEven though `outer` finished running, `rememberFive` still holds onto the value `5` inside its \"backpack.\" It keeps that specific piece of information alive for whenever you need to use it later."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=map conversationId=chat-a history=4
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure is like a backpack that a function carries. Even after the outer function has fi..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."
+  5. assistant "You stated that your preferred language is JavaScript."
+  6. user      "Please simplify the previous example even more."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 4 previous messages &nbsp; ✅ reply mentions "closure" &nbsp; ✅ previous assistant replies are in the model input</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">M6 · Model failure returns 502</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>X-Simulate-Provider-Failure: true
+{
+  "conversationId": "chat-a",
+  "prompt": "Give me one short practice exercise about closures."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status bad">502</span> · 182 ms</div><pre>{
+  "error": "The AI tutor could not generate a response. Please try again."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=map conversationId=chat-a history=6
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure is like a backpack that a function carries. Even after the outer function has fi..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."
+  5. assistant "You stated that your preferred language is JavaScript."
+  6. user      "Please simplify the previous example even more."
+  7. assistant "Think of a closure as a function that "remembers" data. Here, the inner function remembers..."
+  8. user      "Give me one short practice exercise about closures."   &lt;- current prompt
+[provider error] stage=map conversationId=chat-a: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/model-that-does-not-exist:generateContent: [404 Not Foun</pre></div></div>
+<div class="checks">✅ HTTP 502 &nbsp; ✅ model received 6 previous messages &nbsp; ✅ server logged the provider error</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">M7 · After the failure chat A still has exactly 6 messages</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-a",
+  "prompt": "Give me one short practice exercise about closures."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 1208 ms</div><pre>{
+  "conversationId": "chat-a",
+  "response": "Here is a quick challenge to test your understanding:\n\nCreate a function called `createMultiplier(multiplier)` that returns a new function. This new function should take a number as an argument and return the result of multiplying it by the `multiplier` you provided earlier.\n\nFor example, if you do `const double = createMultiplier(2);`, then `double(5)` should return `10`. \n\nGive it a try! If you get stuck, let me know."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=map conversationId=chat-a history=6
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is JavaScript. I am a beginner learning closures. Explain closures w..."
+  3. assistant "A closure is like a backpack that a function carries. Even after the outer function has fi..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."
+  5. assistant "You stated that your preferred language is JavaScript."
+  6. user      "Please simplify the previous example even more."
+  7. assistant "Think of a closure as a function that "remembers" data. Here, the inner function remembers..."
+  8. user      "Give me one short practice exercise about closures."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 6 previous messages</div></div><div class="card"><div class="head"><span class="method DELETE">DELETE</span><span class="path">/api/tutor/conversations/chat-a</span>
+<span class="title">M8 · Clear chat A</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>(no body)</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">204</span> · 3 ms</div><pre>(empty body)</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 204</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">M9 · Chat A after clearing starts with an empty history</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-a",
+  "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 689 ms</div><pre>{
+  "conversationId": "chat-a",
+  "response": "You have not told me which programming language you prefer yet."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=map conversationId=chat-a history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "Which programming language did I say I prefer? Answer in one sentence."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 0 previous messages</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">M10 · Chat B is unaffected by clearing chat A</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-b",
+  "prompt": "Remind me: which language do I prefer, and what topic am I learning?"
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 710 ms</div><pre>{
+  "conversationId": "chat-b",
+  "response": "You told me that you prefer Python and you are currently learning about loops."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=map conversationId=chat-b history=4
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "My preferred language is Python. I am a beginner learning loops."
+  3. assistant "Welcome! It’s great to have you here. A **loop** allows you to repeat a block of code mult..."
+  4. user      "Which programming language did I say I prefer? Answer in one sentence."
+  5. assistant "You stated that your preferred programming language is Python."
+  6. user      "Remind me: which language do I prefer, and what topic am I learning?"   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 4 previous messages &nbsp; ✅ reply mentions "Python"</div></div></section><section data-group="validation"><h2>Validation</h2><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">V1 · Missing conversationId</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "prompt": "Explain closures."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status warn">400</span> · 3 ms</div><pre>{
+  "error": "conversationId is required."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 400 &nbsp; ✅ model was not called</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">V2 · Empty prompt (only spaces)</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-a",
+  "prompt": "   "
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status warn">400</span> · 4 ms</div><pre>{
+  "error": "prompt must be a non-empty string."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 400 &nbsp; ✅ model was not called</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">V3 · conversationId with spaces and symbols</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat a!",
+  "prompt": "Hello"
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status warn">400</span> · 5 ms</div><pre>{
+  "error": "conversationId must be 1-100 letters, digits, hyphens or underscores."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 400 &nbsp; ✅ model was not called</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">V4 · conversationId longer than 100 characters</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "prompt": "Hello"
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status warn">400</span> · 4 ms</div><pre>{
+  "error": "conversationId must be 1-100 letters, digits, hyphens or underscores."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 400 &nbsp; ✅ model was not called</div></div><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">V5 · Malformed JSON body</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{"conversationId": "chat-a", "prompt": </pre></div>
+<div class="col"><div class="label">Response <span class="status warn">400</span> · 6 ms</div><pre>{
+  "error": "Request body must be valid JSON."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 400 &nbsp; ✅ model was not called</div></div><div class="card"><div class="head"><span class="method DELETE">DELETE</span><span class="path">/api/tutor/conversations/bad%20id!</span>
+<span class="title">V6 · DELETE with an invalid conversationId</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>(no body)</pre></div>
+<div class="col"><div class="label">Response <span class="status warn">400</span> · 4 ms</div><pre>{
+  "error": "conversationId must be 1-100 letters, digits, hyphens or underscores."
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>(model not called)</pre></div></div>
+<div class="checks">✅ HTTP 400</div></div></section><section data-group="restart"><h2>Restart</h2><div class="card"><div class="head"><span class="method POST">POST</span><span class="path">/api/tutor/chat</span>
+<span class="title">R1 · After a server restart chat B's Map history is gone</span><span class="verdict PASS">PASS</span></div>
+<div class="cols"><div class="col"><div class="label">Request</div><pre>{
+  "conversationId": "chat-b",
+  "prompt": "Which programming language did I say I prefer? Answer in one sentence."
+}</pre></div>
+<div class="col"><div class="label">Response <span class="status ok">200</span> · 748 ms</div><pre>{
+  "conversationId": "chat-b",
+  "response": "You haven't mentioned a preferred programming language in our conversation yet!"
+}</pre></div>
+<div class="col"><div class="label">Server trace: model input</div><pre>[model input] stage=map conversationId=chat-b history=0
+  1. system    "You are a friendly coding tutor for beginner programmers. - Explain concepts step by step ..."
+  2. user      "Which programming language did I say I prefer? Answer in one sentence."   &lt;- current prompt</pre></div></div>
+<div class="checks">✅ HTTP 200 &nbsp; ✅ model received 0 previous messages</div></div></section></body></html>
