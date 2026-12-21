@@ -1,0 +1,92 @@
+{
+  "assignment": "Assignment 03: AI Career Research Assistant",
+  "endpoint": "/career/analyze",
+  "model": "gemini-3.5-flash-lite",
+  "baseUrl": "http://localhost:3003",
+  "targets": {
+    "failure": "http://localhost:4003",
+    "search-failure": "http://localhost:5003"
+  },
+  "delayMs": 8000,
+  "cases": [
+    {
+      "id": "frontend-react",
+      "scenario": "Frontend role, React skills",
+      "expected": "Frontend-specific requirements and roadmap with retrieved source URLs",
+      "expectedStatus": 200,
+      "expectAny": ["http"],
+      "body": { "targetRole": "Frontend Developer", "currentSkills": ["HTML", "CSS", "JavaScript", "React"], "experienceLevel": "Fresher", "location": "India" }
+    },
+    {
+      "id": "backend-node",
+      "scenario": "Backend role, Node.js skills",
+      "expected": "Backend-specific requirements and roadmap with retrieved source URLs",
+      "expectedStatus": 200,
+      "expectAny": ["http"],
+      "body": { "targetRole": "Backend Developer", "currentSkills": ["JavaScript", "Node.js", "Express", "MongoDB"], "experienceLevel": "Fresher", "location": "India" }
+    },
+    {
+      "id": "ai-engineer-beginner",
+      "scenario": "AI Engineer, no AI skills (empty skills array)",
+      "expected": "Beginner-friendly plan; empty array accepted",
+      "expectedStatus": 200,
+      "expectAny": ["http"],
+      "body": { "targetRole": "AI Engineer", "currentSkills": [], "experienceLevel": "Fresher", "location": "India" }
+    },
+    {
+      "id": "different-location-weeks",
+      "scenario": "Different location (Berlin) + bonus weeksAvailable = 6",
+      "expected": "Berlin/Germany-relevant research and a 6-week roadmap",
+      "expectedStatus": 200,
+      "expectAny": ["Week 6"],
+      "body": { "targetRole": "Backend Developer", "currentSkills": ["Java", "Spring Boot", "SQL"], "experienceLevel": "Junior (1 year)", "location": "Berlin, Germany", "weeksAvailable": 6 }
+    },
+    {
+      "id": "search-failure",
+      "scenario": "Search failure (Tavily rejects the key)",
+      "expected": "Clear disclosure that live research failed; no invented sources",
+      "expectedStatus": 200,
+      "expectAny": ["search was unavailable", "research failed", "insufficient"],
+      "target": "search-failure",
+      "note": "Third server instance started with TAVILY_API_KEY=invalid-key-for-testing and PORT=5003, so every Tavily search returns a 401 error to the agent.",
+      "body": { "targetRole": "Backend Developer", "currentSkills": ["JavaScript", "Node.js"], "experienceLevel": "Fresher", "location": "India" }
+    },
+    {
+      "id": "missing-target-role",
+      "scenario": "Missing target role",
+      "expected": "HTTP 400",
+      "expectedStatus": 400,
+      "body": { "currentSkills": ["JavaScript"], "experienceLevel": "Fresher", "location": "India" }
+    },
+    {
+      "id": "skills-not-array",
+      "scenario": "currentSkills is a string; weeksAvailable is 0",
+      "expected": "HTTP 400 with both problems listed",
+      "expectedStatus": 400,
+      "body": { "targetRole": "Backend Developer", "currentSkills": "JavaScript, Node.js", "experienceLevel": "Fresher", "location": "India", "weeksAvailable": 0 }
+    },
+    {
+      "id": "skills-bad-items",
+      "scenario": "currentSkills contains a number and a blank string",
+      "expected": "HTTP 400",
+      "expectedStatus": 400,
+      "body": { "targetRole": "Backend Developer", "currentSkills": ["JavaScript", 42, " "], "experienceLevel": "Fresher", "location": "India" }
+    },
+    {
+      "id": "malformed-json",
+      "scenario": "Malformed JSON body",
+      "expected": "HTTP 400 JSON error",
+      "expectedStatus": 400,
+      "rawBody": "{\"targetRole\": \"Backend Developer\", "
+    },
+    {
+      "id": "upstream-failure",
+      "scenario": "Simulated Gemini failure (invalid API key)",
+      "expected": "HTTP 502 with a generic error message",
+      "expectedStatus": 502,
+      "target": "failure",
+      "note": "Second server instance started with GEMINI_API_KEY=invalid-key-for-testing and PORT=4003, so the real Gemini API rejects the call.",
+      "body": { "targetRole": "Backend Developer", "currentSkills": ["JavaScript", "Node.js"], "experienceLevel": "Fresher", "location": "India" }
+    }
+  ]
+}

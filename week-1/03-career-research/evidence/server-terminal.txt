@@ -1,0 +1,86 @@
+# Terminal output of the three server instances during the test run
+
+## node src/server.js  (normal instance, port 3003)
+Career research API listening on http://localhost:3003 (model: gemini-3.5-flash-lite)
+
+[career] role="Frontend Developer" level="Fresher" location="India" skills=4 weeks=4
+  -> tool call: tavily_search({"query":"frontend developer fresher job requirements India 2026 skills"})
+  <- tool result from tavily_search: 5 results
+       https://resumepakad.me/blog/frontend-developer-skills-for-freshers
+       https://academy.kspl.tech/skills/frontend-developer
+       https://myinternships.in/it-jobs/frontend-developer-jobs-in-india
+       https://studojo.com/reports/frontend-developer-jobs-for-freshers-india-2026
+       https://jobs.dailypharmajobs.in/razorpay-recruitment-2026-frontend-engineer-bangalore
+  [grounding] searches run: 1, successful: 1, URLs cited and verified: 5, removed: 0
+[career] answered in 5.8 s
+
+[career] role="Backend Developer" level="Fresher" location="India" skills=4 weeks=4
+  -> tool call: tavily_search({"query":"backend developer fresher job requirements node js india"})
+  <- tool result from tavily_search: 5 results
+       https://www.jobleads.com/in/job/junior-backend-developer-node-js--india--ed78a9858262f9f81929257244d20f0bf
+       https://www.foundit.in/job/backend-developer-node-js-fresher-delta4-infotech-nagar-40497648
+       https://www.placementindia.com/job-search/node-js-developer-fresher-jobs.htm
+       https://www.glassdoor.co.in/Job/india-node-js-backend-developer-for-fresher-jobs-SRCH_IL.0,5_KO6,43.htm
+       https://www.switchly.in/node-js-developer-jobs-india
+  [grounding] searches run: 1, successful: 1, URLs cited and verified: 4, removed: 0
+[career] answered in 5.0 s
+
+[career] role="AI Engineer" level="Fresher" location="India" skills=0 weeks=4
+  -> tool call: tavily_search({"query":"AI Engineer fresher job requirements India 2025 skills"})
+  <- tool result from tavily_search: 5 results
+       https://aiexpertsreview.com/ai-engineer-job-in-india-salary-requirements-career-path
+       https://jobviareferral.com/🚀-experis-india-hiring-ai-engineer-freshers-2024-2025-2026-batch-chennai-bangalore
+       https://www.jobpulse.in/ai-engineer-jobs-2025
+       https://asanify.com/blog/hiring-in-india/hire-ai-engineers-india-2025
+       https://prokopi.in/guides/ai-engineer-roadmap
+  [grounding] searches run: 1, successful: 1, URLs cited and verified: 5, removed: 0
+[career] answered in 4.7 s
+
+[career] role="Backend Developer" level="Junior (1 year)" location="Berlin, Germany" skills=3 weeks=6
+  -> tool call: tavily_search({"query":"junior backend developer java spring boot job requirements Berlin Germany"})
+  <- tool result from tavily_search: 5 results
+       https://de.indeed.com/q-java-backend-junior-l-berlin-jobs.html
+       https://careers.cognizant.com/apj-en/jobs/00067479761/junior-java-full-stack-developer-dfm-limited-to-1-year
+       https://devjobs.de/jobs/junior-job-level-spring-boot-berlin-62422
+       https://devsunite.com/jobs/scalable-capital-junior-kotlin-java-software-engineer-custody-mfx-berlin-dec2026-d63a5d
+       https://www.glassdoor.de/Job/germany-java-spring-boot-remote-jobs-SRCH_IL.0,7_IN96_KO8,31.htm
+  [grounding] searches run: 1, successful: 1, URLs cited and verified: 5, removed: 0
+[career] answered in 5.5 s
+
+## TAVILY_API_KEY=invalid-key-for-testing PORT=5003 node src/server.js  (search-failure instance)
+## (the Response {...} block is printed by the @langchain/tavily library when the search API returns 401)
+Career research API listening on http://localhost:5003 (model: gemini-3.5-flash-lite)
+
+[career] role="Backend Developer" level="Fresher" location="India" skills=2 weeks=4
+Response {
+  status: 401,
+  statusText: 'Unauthorized',
+  headers: Headers {
+    'content-type': 'application/json',
+    'content-length': '87',
+    connection: 'keep-alive',
+    date: 'Mon, 21 Dec 2026 06:24:06 GMT',
+    'x-cache': 'Error from cloudfront',
+    via: '1.1 4528dcb9dac64a53ecb426530edefaec.cloudfront.net (CloudFront)',
+    'x-amz-cf-pop': 'MAA52-P1',
+    'alt-svc': 'h3=":443"; ma=86400',
+    'x-amz-cf-id': 'dEObMkA9lZO4XalCv3Vu46u8Lr3cj6pXsl0Zn37NFToR-95jluB5bQ=='
+  },
+  body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+  bodyUsed: false,
+  ok: false,
+  redirected: false,
+  type: 'basic',
+  url: 'https://api.tavily.com/search'
+}
+  -> tool call: tavily_search({"query":"backend developer fresher job requirements India 2026 Node.js JavaScript"})
+  <- tool result from tavily_search: ERROR: Error 401: Unauthorized: missing or invalid API key.
+  [grounding] searches run: 1, successful: 0, URLs cited and verified: 0, removed: 0
+  [grounding] no successful search: added the search-failure disclosure
+[career] answered in 3.3 s
+
+## GEMINI_API_KEY=invalid-key-for-testing PORT=4003 node src/server.js  (Gemini-failure instance)
+Career research API listening on http://localhost:4003 (model: gemini-3.5-flash-lite)
+
+[career] role="Backend Developer" level="Fresher" location="India" skills=2 weeks=4
+[career] agent failed: API key not valid. Please pass a valid API key.

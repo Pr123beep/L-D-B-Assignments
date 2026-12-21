@@ -21,9 +21,10 @@ const cases = onlyIds.length > 0 ? suite.cases.filter((c) => onlyIds.includes(c.
 
 const results = [];
 for (const [index, testCase] of cases.entries()) {
-  // Most cases go to the normal server. "failure" cases go to a second instance
-  // started with a broken upstream configuration (see the assignment README).
-  const baseUrl = testCase.target === "failure" ? suite.failureBaseUrl : suite.baseUrl;
+  // Most cases go to the normal server. A case with "target" goes to another
+  // instance started with a broken upstream configuration (see the assignment README).
+  const targets = { failure: suite.failureBaseUrl, ...suite.targets };
+  const baseUrl = testCase.target ? targets[testCase.target] : suite.baseUrl;
   const url = `${baseUrl}${suite.endpoint}`;
   const requestBody = testCase.rawBody ?? JSON.stringify(testCase.body);
 
@@ -69,7 +70,8 @@ for (const [index, testCase] of cases.entries()) {
     request: {
       method: "POST",
       url: `${suite.endpoint}`,
-      server: testCase.target === "failure" ? "failure-simulation instance" : "normal instance",
+      server: testCase.target ? `${testCase.target}-simulation instance` : "normal instance",
+      baseUrl,
       body: testCase.rawBody ?? testCase.body,
     },
     expectedStatus: testCase.expectedStatus,
