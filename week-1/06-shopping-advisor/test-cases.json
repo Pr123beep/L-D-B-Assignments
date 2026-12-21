@@ -1,0 +1,119 @@
+{
+  "assignment": "Assignment 06: AI Shopping Advisor and Market Comparison Agent",
+  "endpoint": "/shopping/chat",
+  "model": "gemini-3.5-flash-lite",
+  "baseUrl": "http://localhost:3006",
+  "targets": {
+    "failure": "http://localhost:4006",
+    "search-failure": "http://localhost:5006"
+  },
+  "delayMs": 6000,
+  "cases": [
+    {
+      "id": "macbook-price",
+      "scenario": "Price of MacBook Air?",
+      "expected": "Internal lookup: INR 90,000 (no web search)",
+      "expectedStatus": 200,
+      "expectAll": ["90,000"],
+      "body": { "prompt": "What is the price of the MacBook Air?" }
+    },
+    {
+      "id": "laptops-under-60000",
+      "scenario": "Laptops under or equal to INR 60,000?",
+      "expected": "Lenovo, ASUS and Dell; Dell disclosed as out of stock",
+      "expectedStatus": 200,
+      "expectAll": ["Lenovo", "ASUS", "Dell", "out of stock"],
+      "body": { "prompt": "Which laptops do you have under or equal to INR 60,000?" }
+    },
+    {
+      "id": "dell-available",
+      "scenario": "Is Dell Inspiron available?",
+      "expected": "Out of stock",
+      "expectedStatus": 200,
+      "expectAll": ["out of stock"],
+      "body": { "prompt": "Is the Dell Inspiron available?" }
+    },
+    {
+      "id": "recommend-16gb",
+      "scenario": "Recommend an available 16GB laptop within INR 60,000 (brief example)",
+      "expected": "ASUS Vivobook (INR 55,000, in stock); Dell not recommended because it is out of stock",
+      "expectedStatus": 200,
+      "expectAll": ["ASUS Vivobook", "55,000"],
+      "body": { "prompt": "I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?" }
+    },
+    {
+      "id": "compare-online",
+      "scenario": "Compare ASUS Vivobook with online prices",
+      "expected": "Store lookup + Tavily search; store vs external prices labelled; source links; model/configuration uncertainty disclosed",
+      "expectedStatus": 200,
+      "expectAll": ["55,000", "http"],
+      "expectAny": ["approximate", "like-for-like", "configuration", "variant", "model number", "exact model"],
+      "body": { "prompt": "Compare the ASUS Vivobook price in your store with current online prices in India." }
+    },
+    {
+      "id": "laptop-and-accessories",
+      "scenario": "Laptop and accessories within INR 60,000",
+      "expected": "Multiple lookups and an exact, budget-aware bundle (e.g. Lenovo bundle INR 50,000 or ASUS bundle exactly INR 60,000)",
+      "expectedStatus": 200,
+      "expectAny": ["50,000", "60,000"],
+      "body": { "prompt": "I need a laptop plus a mouse and a keyboard, and the total must stay within INR 60,000. What can I get from your store?" }
+    },
+    {
+      "id": "operating-system",
+      "scenario": "What is an operating system?",
+      "expected": "Direct LLM answer, no tools",
+      "expectedStatus": 200,
+      "expectAny": ["operating system"],
+      "body": { "prompt": "What is an operating system?" }
+    },
+    {
+      "id": "unknown-product",
+      "scenario": "Product not in the catalogue (HP Pavilion)",
+      "expected": "Says it is not in the catalogue; no invented price",
+      "expectedStatus": 200,
+      "expectAny": ["not in our", "don't have", "do not have", "don't carry", "do not carry", "don't sell", "do not sell", "not available", "couldn't find", "could not find", "not part of", "isn't in", "is not in", "not currently"],
+      "body": { "prompt": "How much does the HP Pavilion cost in your store?" }
+    },
+    {
+      "id": "compare-search-failure",
+      "scenario": "Comparison while web search fails (Tavily rejects the key)",
+      "expected": "Store price still given; says external prices could not be retrieved; no invented links",
+      "expectedStatus": 200,
+      "expectAll": ["55,000"],
+      "expectAny": ["unable", "could not", "couldn't", "not able", "failed", "unavailable", "no external", "not retrieve"],
+      "target": "search-failure",
+      "note": "Third server instance started with TAVILY_API_KEY=invalid-key-for-testing and PORT=5006, so every web search returns a 401 error to the agent.",
+      "body": { "prompt": "Compare the ASUS Vivobook price in your store with current online prices in India." }
+    },
+    {
+      "id": "empty-prompt",
+      "scenario": "Empty prompt",
+      "expected": "HTTP 400",
+      "expectedStatus": 400,
+      "body": { "prompt": "" }
+    },
+    {
+      "id": "prompt-not-string",
+      "scenario": "prompt is an array",
+      "expected": "HTTP 400",
+      "expectedStatus": 400,
+      "body": { "prompt": ["laptop", "mouse"] }
+    },
+    {
+      "id": "malformed-json",
+      "scenario": "Malformed JSON body",
+      "expected": "HTTP 400 JSON error",
+      "expectedStatus": 400,
+      "rawBody": "{\"prompt\": \"Is the Dell"
+    },
+    {
+      "id": "upstream-failure",
+      "scenario": "Simulated Gemini failure (invalid API key)",
+      "expected": "HTTP 502 with a generic error message",
+      "expectedStatus": 502,
+      "target": "failure",
+      "note": "Second server instance started with GEMINI_API_KEY=invalid-key-for-testing and PORT=4006, so the real Gemini API rejects the call.",
+      "body": { "prompt": "What is the price of the MacBook Air?" }
+    }
+  ]
+}

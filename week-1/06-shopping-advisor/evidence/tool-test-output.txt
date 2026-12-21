@@ -1,0 +1,33 @@
+1) Business functions
+PASS  existing product price (MacBook Air): 90000
+PASS  name is case/space-insensitive ('  asus vivobook '): "ASUS Vivobook"
+PASS  partial name ('Mac') finds MacBook Air: "MacBook Air"
+PASS  unknown product (HP Pavilion): false
+PASS  zero stock (Dell Inspiron): "out of stock"
+PASS  in stock (ASUS Vivobook): true
+PASS  RAM text '16GB' -> 16: 16
+PASS  accessory without RAM -> null: null
+PASS  laptops <= 60000 (price equal to budget included): ["Lenovo IdeaPad","ASUS Vivobook","Dell Inspiron"]
+PASS  laptops <= 60000 with >= 16GB: ["ASUS Vivobook","Dell Inspiron"]
+PASS  ...and the Dell is flagged out of stock: "out of stock"
+PASS  unavailable RAM requirement (32GB): 0
+PASS  accessories cannot meet a RAM filter: 0
+PASS  category alias 'Laptops': 1
+PASS  unknown category: false
+PASS  bundle Lenovo + mouse + keyboard within 60000: {"totalINR":50000,"withinBudget":true}
+PASS  bundle ASUS + mouse + keyboard = exactly 60000 (inclusive): true
+PASS  bundle with unknown product: false
+
+2) Tools via tool.invoke()
+  [tool executed] search_product({"productName":"MacBook Air"}) -> {"found":true,"product":{"name":"MacBook Air","category":"laptop","priceINR":90000,"ram":"16GB","stock":3,"availability":"in stock"}}
+PASS  search_product tool: 90000
+  [tool executed] filter_products({"category":"laptop","maxPrice":60000}) -> {"found":true,"filters":{"category":"laptop","maxPriceINR":60000,"minRamGB":"none"},"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"ram":"8GB","stock":8,"availability":"in stock"},{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"availability":"in stock"},{"name":"Dell Inspiron","category":"laptop","priceINR":60000,"ram":"16GB","stock":0,"availability":"out of stock"}]}
+PASS  filter_products tool: 3
+  [tool executed] calculate_bundle_price({"items":[{"productName":"Logitech Mouse","quantity":1}]}) -> {"ok":true,"items":[{"name":"Logitech Mouse","unitPriceINR":1500,"quantity":1,"lineTotalINR":1500,"enoughStock":true}],"totalINR":1500,"allItemsInStock":true}
+PASS  calculate_bundle_price tool (quantity defaults to 1): 1500
+PASS  Zod rejects: maxPrice is negative: "rejected"
+PASS  Zod rejects: minRamGB is 0: "rejected"
+PASS  Zod rejects: productName is blank: "rejected"
+PASS  Zod rejects: bundle with no items: "rejected"
+
+All checks passed.

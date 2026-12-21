@@ -1,0 +1,104 @@
+# Terminal output of the three server instances during the test run
+
+## node src/server.js  (normal instance, port 3006)
+Shopping advisor API listening on http://localhost:3006 (model: gemini-3.5-flash-lite)
+
+[shopping] question: "What is the price of the MacBook Air?"
+  [tool executed] search_product({"productName":"MacBook Air"}) -> {"found":true,"product":{"name":"MacBook Air","category":"laptop","priceINR":90000,"ram":"16GB","stock":3,"availability":"in stock"}}
+  -> model requested tool: search_product({"productName":"MacBook Air"})
+  <- tool result (search_product): {"found":true,"product":{"name":"MacBook Air","category":"laptop","priceINR":90000,"ram":"16GB","stock":3,"availability":"in stock"}}
+[shopping] tools used: search_product | links cited and verified: 0
+
+[shopping] question: "Which laptops do you have under or equal to INR 60,000?"
+  [tool executed] filter_products({"category":"laptop","maxPrice":60000}) -> {"found":true,"filters":{"category":"laptop","maxPriceINR":60000,"minRamGB":"none"},"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"ram":"8GB","stock":8,"availability":"in stock"},{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"availability":"in stock"},{"name":"Dell Inspiron","category":"laptop","priceINR":60000,"ram":"16GB","stock":0,"availability":"out of stock"}]}
+  -> model requested tool: filter_products({"maxPrice":60000,"category":"laptop"})
+  <- tool result (filter_products): {"found":true,"filters":{"category":"laptop","maxPriceINR":60000,"minRamGB":"none"},"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"ram":"8GB","stock":8,"availability":"in stock"},{"n...
+[shopping] tools used: filter_products | links cited and verified: 0
+
+[shopping] question: "Is the Dell Inspiron available?"
+  [tool executed] check_stock({"productName":"Dell Inspiron"}) -> {"found":true,"name":"Dell Inspiron","stock":0,"availability":"out of stock","purchasableNow":false}
+  -> model requested tool: check_stock({"productName":"Dell Inspiron"})
+  <- tool result (check_stock): {"found":true,"name":"Dell Inspiron","stock":0,"availability":"out of stock","purchasableNow":false}
+[shopping] tools used: check_stock | links cited and verified: 0
+
+[shopping] question: "I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?"
+  [tool executed] filter_products({"category":"laptop","maxPrice":60000,"minRamGB":16}) -> {"found":true,"filters":{"category":"laptop","maxPriceINR":60000,"minRamGB":16},"count":2,"products":[{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"availability":"in stock"},{"name":"Dell Inspiron","category":"laptop","priceINR":60000,"ram":"16GB","stock":0,"availability":"out of stock"}]}
+  -> model requested tool: filter_products({"maxPrice":60000,"minRamGB":16,"category":"laptop"})
+  <- tool result (filter_products): {"found":true,"filters":{"category":"laptop","maxPriceINR":60000,"minRamGB":16},"count":2,"products":[{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"availability":"in stock"},{"name"...
+[shopping] tools used: filter_products | links cited and verified: 0
+
+[shopping] question: "Compare the ASUS Vivobook price in your store with current online prices in India."
+  [tool executed] search_product({"productName":"ASUS Vivobook"}) -> {"found":true,"product":{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"availability":"in stock"}}
+  -> model requested tool: search_product({"productName":"ASUS Vivobook"})
+  -> model requested tool: tavily_search({"query":"ASUS Vivobook price India online"})
+  <- tool result (search_product): {"found":true,"product":{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"availability":"in stock"}}
+  <- tool result (tavily_search): 5 web results
+       https://www.fonearena.com/blog/456587/asus-vivobook-s-16-s-16-oled-vivobook-s-14-price-india-features.html
+       https://www.asus.com/in/content/eshop-everyday-laptops
+       https://www.cashify.in/asus-vivobook-laptops-price-list-best-models
+       https://techstoriesindia.com/asus-vivobook-s-14-oled-m5406wa-pp962ws-price-specs-amazon-india
+       https://www.news9live.com/technology/tech-news/asus-vivobook-2026-india-launch-price-specifications-availability-3008098
+[shopping] tools used: search_product, tavily_search | links cited and verified: 3
+
+[shopping] question: "I need a laptop plus a mouse and a keyboard, and the total must stay within INR 60,000. What can I get from your store?"
+  [tool executed] filter_products({"category":"laptop","maxPrice":60000}) -> {"found":true,"filters":{"category":"laptop","maxPriceINR":60000,"minRamGB":"none"},"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"ram":"8GB","stock":8,"availability":"in stock"},{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"availability":"in stock"},{"name":"Dell Inspiron","category":"laptop","priceINR":60000,"ram":"16GB","stock":0,"availability":"out of stock"}]}
+  [tool executed] filter_products({"category":"accessories","maxPrice":60000}) -> {"found":true,"filters":{"category":"accessories","maxPriceINR":60000,"minRamGB":"none"},"count":2,"products":[{"name":"Logitech Mouse","category":"accessories","priceINR":1500,"ram":"not applicable","stock":20,"availability":"in stock"},{"name":"Mechanical Keyboard","category":"accessories","priceINR":3500,"ram":"not applicable","stock":12,"availability":"in stock"}]}
+  [tool executed] calculate_bundle_price({"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"productName":"Logitech Mouse","quantity":1},{"productName":"Mechanical Keyboard","quantity":1}],"budget":60000}) -> {"ok":true,"items":[{"name":"Lenovo IdeaPad","unitPriceINR":45000,"quantity":1,"lineTotalINR":45000,"enoughStock":true},{"name":"Logitech Mouse","unitPriceINR":1500,"quantity":1,"lineTotalINR":1500,"enoughStock":true},{"name":"Mechanical Keyboard","unitPriceINR":3500,"quantity":1,"lineTotalINR":3500,"enoughStock":true}],"totalINR":50000,"allItemsInStock":true,"budgetINR":60000,"withinBudget":true,"differenceINR":10000}
+  -> model requested tool: filter_products({"maxPrice":60000,"category":"laptop"})
+  -> model requested tool: filter_products({"category":"accessories","maxPrice":60000})
+  <- tool result (filter_products): {"found":true,"filters":{"category":"laptop","maxPriceINR":60000,"minRamGB":"none"},"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"ram":"8GB","stock":8,"availability":"in stock"},{"n...
+  <- tool result (filter_products): {"found":true,"filters":{"category":"accessories","maxPriceINR":60000,"minRamGB":"none"},"count":2,"products":[{"name":"Logitech Mouse","category":"accessories","priceINR":1500,"ram":"not applicable","stock":20,"availabi...
+  -> model requested tool: calculate_bundle_price({"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"quantity":1,"productName":"Logitech Mouse"},{"quantity":1,"productName":"Mechanical Keyboard"}],"budget":60000})
+  <- tool result (calculate_bundle_price): {"ok":true,"items":[{"name":"Lenovo IdeaPad","unitPriceINR":45000,"quantity":1,"lineTotalINR":45000,"enoughStock":true},{"name":"Logitech Mouse","unitPriceINR":1500,"quantity":1,"lineTotalINR":1500,"enoughStock":true},{"...
+[shopping] tools used: filter_products, filter_products, calculate_bundle_price | links cited and verified: 0
+
+[shopping] question: "What is an operating system?"
+[shopping] tools used: none (direct answer) | links cited and verified: 0
+
+[shopping] question: "How much does the HP Pavilion cost in your store?"
+  [tool executed] search_product({"productName":"HP Pavilion"}) -> {"found":false,"message":"No product named \"HP Pavilion\" in the store catalogue."}
+  [tool executed] filter_products({"category":"laptop"}) -> {"found":true,"filters":{"category":"laptop","maxPriceINR":"none","minRamGB":"none"},"count":4,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"ram":"8GB","stock":8,"availability":"in stock"},{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"availability":"in stock"},{"name":"MacBook Air","category":"laptop","priceINR":90000,"ram":"16GB","stock":3,"availability":"in stock"},{"name":"Dell Inspiron","category":"laptop","priceINR":60000,"ram":"16GB","stock":0,"availability":"out of stock"}]}
+  -> model requested tool: search_product({"productName":"HP Pavilion"})
+  <- tool result (search_product): {"found":false,"message":"No product named \"HP Pavilion\" in the store catalogue."}
+  -> model requested tool: filter_products({"category":"laptop"})
+  <- tool result (filter_products): {"found":true,"filters":{"category":"laptop","maxPriceINR":"none","minRamGB":"none"},"count":4,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"ram":"8GB","stock":8,"availability":"in stock"},{"...
+[shopping] tools used: search_product, filter_products | links cited and verified: 0
+
+## TAVILY_API_KEY=invalid-key-for-testing PORT=5006 node src/server.js  (search-failure instance)
+## (the Response {...} block is printed by the @langchain/tavily library when the search API returns 401)
+Shopping advisor API listening on http://localhost:5006 (model: gemini-3.5-flash-lite)
+
+[shopping] question: "Compare the ASUS Vivobook price in your store with current online prices in India."
+  [tool executed] search_product({"productName":"ASUS Vivobook"}) -> {"found":true,"product":{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"availability":"in stock"}}
+Response {
+  status: 401,
+  statusText: 'Unauthorized',
+  headers: Headers {
+    'content-type': 'application/json',
+    'content-length': '87',
+    connection: 'keep-alive',
+    date: 'Mon, 21 Dec 2026 06:38:59 GMT',
+    'x-cache': 'Error from cloudfront',
+    via: '1.1 6ed5d1c1b0c91a1ff9bcfde65de653dc.cloudfront.net (CloudFront)',
+    'x-amz-cf-pop': 'MAA52-P1',
+    'alt-svc': 'h3=":443"; ma=86400',
+    'x-amz-cf-id': '-yMsrkLj1bky-K1PKN6N8pLAH8pZapCrS7IgGyjByeDKNAcqODnLJg=='
+  },
+  body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+  bodyUsed: false,
+  ok: false,
+  redirected: false,
+  type: 'basic',
+  url: 'https://api.tavily.com/search'
+}
+  -> model requested tool: search_product({"productName":"ASUS Vivobook"})
+  -> model requested tool: tavily_search({"query":"ASUS Vivobook price in India online shopping"})
+  <- tool result (search_product): {"found":true,"product":{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"availability":"in stock"}}
+  <- tool result (tavily_search): ERROR: Error 401: Unauthorized: missing or invalid API key.
+[shopping] tools used: search_product, tavily_search | links cited and verified: 0
+
+## GEMINI_API_KEY=invalid-key-for-testing PORT=4006 node src/server.js  (Gemini-failure instance)
+Shopping advisor API listening on http://localhost:4006 (model: gemini-3.5-flash-lite)
+
+[shopping] question: "What is the price of the MacBook Air?"
+[shopping] agent failed: API key not valid. Please pass a valid API key.
